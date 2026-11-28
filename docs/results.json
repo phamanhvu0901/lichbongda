@@ -1076,8 +1076,8 @@
    "Rayo Vallecano de Madrid",
    "Rayo Vallecano"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 1
  },
  {
   "id": 558513,
@@ -1091,8 +1091,8 @@
    "Parma Calcio 1913",
    "Parma"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 0
  },
  {
   "id": 565866,
@@ -1106,8 +1106,8 @@
    "SV 07 Elversberg",
    "Elversberg"
   ],
-  "hs": null,
-  "as": null
+  "hs": 5,
+  "as": 0
  },
  {
   "id": 565867,
@@ -1121,8 +1121,8 @@
    "1. FC Union Berlin",
    "Union Berlin"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 1
  },
  {
   "id": 565868,
@@ -1136,8 +1136,8 @@
    "FC Schalke 04",
    "Schalke"
   ],
-  "hs": null,
-  "as": null
+  "hs": 8,
+  "as": 1
  },
  {
   "id": 565874,
@@ -1151,8 +1151,8 @@
    "FC Bayern München",
    "Bayern"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 0
  },
  {
   "id": 560652,
@@ -1166,8 +1166,8 @@
    "Coventry City FC",
    "Coventry City"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 0
  },
  {
   "id": 560655,
@@ -1181,8 +1181,8 @@
    "Brentford FC",
    "Brentford"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 4
  },
  {
   "id": 564767,
@@ -1196,8 +1196,8 @@
    "Athletic Club",
    "Athletic"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 4
  },
  {
   "id": 559612,
@@ -1211,8 +1211,8 @@
    "Racing Club de Lens",
    "RC Lens"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 5
  },
  {
   "id": 558514,
@@ -1226,8 +1226,8 @@
    "SS Lazio",
    "Lazio"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 560653,
@@ -1241,8 +1241,8 @@
    "Aston Villa FC",
    "Aston Villa"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 2
  },
  {
   "id": 564759,
@@ -1256,8 +1256,8 @@
    "Club Atlético de Madrid",
    "Atleti"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 3
  },
  {
   "id": 565870,
@@ -1271,8 +1271,8 @@
    "Eintracht Frankfurt",
    "Frankfurt"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 2
  },
  {
   "id": 558518,
