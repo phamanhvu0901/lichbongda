@@ -1286,8 +1286,8 @@
    "Genoa CFC",
    "Genoa"
   ],
-  "hs": null,
-  "as": null
+  "hs": 4,
+  "as": 0
  },
  {
   "id": 559613,
@@ -1301,8 +1301,8 @@
    "RC Strasbourg Alsace",
    "Strasbourg"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 3
  },
  {
   "id": 559614,
@@ -1316,8 +1316,8 @@
    "FC Lorient",
    "Lorient"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 0
  },
  {
   "id": 559617,
@@ -1331,8 +1331,8 @@
    "Lille OSC",
    "Lille"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 1
  },
  {
   "id": 559620,
@@ -1346,8 +1346,8 @@
    "ES Troyes AC",
    "Troyes"
   ],
-  "hs": null,
-  "as": null
+  "hs": 4,
+  "as": 1
  },
  {
   "id": 564762,
@@ -1361,8 +1361,8 @@
    "Deportivo Alavés",
    "Alavés"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 558517,
