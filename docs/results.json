@@ -1376,8 +1376,8 @@
    "ACF Fiorentina",
    "Fiorentina"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 0
  },
  {
   "id": 560656,
@@ -1391,8 +1391,8 @@
    "Liverpool FC",
    "Liverpool"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 1
  },
  {
   "id": 564761,
@@ -1406,8 +1406,8 @@
    "CA Osasuna",
    "Osasuna"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 1
  },
  {
   "id": 558509,
@@ -1421,8 +1421,8 @@
    "SSC Napoli",
    "Napoli"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 0
  },
  {
   "id": 559619,
@@ -1436,8 +1436,8 @@
    "Olympique de Marseille",
    "Marseille"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 2
  },
  {
   "id": 560657,
@@ -1451,8 +1451,8 @@
    "AFC Bournemouth",
    "Bournemouth"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 560659,
@@ -1466,8 +1466,8 @@
    "Newcastle United FC",
    "Newcastle"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 1
  },
  {
   "id": 560660,
@@ -1481,8 +1481,8 @@
    "Tottenham Hotspur FC",
    "Tottenham"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 2
  },
  {
   "id": 560661,
@@ -1496,8 +1496,8 @@
    "Hull City AFC",
    "Hull City"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 3
  },
  {
   "id": 565873,
@@ -1511,8 +1511,8 @@
    "RB Leipzig",
    "RB Leipzig"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 2
  },
  {
   "id": 564766,
@@ -1526,8 +1526,8 @@
    "FC Barcelona",
    "Barça"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 5
  },
  {
   "id": 559618,
@@ -1541,8 +1541,8 @@
    "Stade Rennais FC 1901",
    "Stade Rennais"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 2
  },
  {
   "id": 560654,
@@ -1556,8 +1556,8 @@
    "Manchester City FC",
    "Man City"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 2
  },
  {
   "id": 565871,
@@ -1571,8 +1571,8 @@
    "FC Augsburg",
    "Augsburg"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 4
  },
  {
   "id": 558512,
@@ -1586,8 +1586,8 @@
    "AC Monza",
    "Monza"
   ],
-  "hs": null,
-  "as": null
+  "hs": 4,
+  "as": 0
  },
  {
   "id": 564758,
