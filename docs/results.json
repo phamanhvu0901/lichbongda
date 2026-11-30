@@ -1676,8 +1676,8 @@
    "Atalanta BC",
    "Atalanta"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 558510,
@@ -1691,8 +1691,8 @@
    "AC Milan",
    "Milan"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 1
  },
  {
   "id": 564763,
@@ -1706,8 +1706,8 @@
    "Getafe CF",
    "Getafe"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 0
  },
  {
   "id": 560668,
