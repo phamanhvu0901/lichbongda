@@ -1601,8 +1601,8 @@
    "Villarreal CF",
    "Villarreal"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 565872,
@@ -1616,8 +1616,8 @@
    "Bayer 04 Leverkusen",
    "Leverkusen"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 558511,
@@ -1631,8 +1631,8 @@
    "Juventus FC",
    "Juventus"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 0
  },
  {
   "id": 559615,
@@ -1646,8 +1646,8 @@
    "AS Monaco FC",
    "Monaco"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 3
  },
  {
   "id": 564764,
@@ -1661,8 +1661,8 @@
    "Sevilla FC",
    "Sevilla FC"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 4
  },
  {
   "id": 558516,
@@ -2890,6 +2890,66 @@
   "away": [
    "Lille OSC",
    "Lille"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565888,
+  "lg": "BL",
+  "utc": "2026-12-11T19:30:00Z",
+  "home": [
+   "Hamburger SV",
+   "HSV"
+  ],
+  "away": [
+   "FC Schalke 04",
+   "Schalke"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558491,
+  "lg": "SA",
+  "utc": "2026-12-11T19:45:00Z",
+  "home": [
+   "Udinese Calcio",
+   "Udinese"
+  ],
+  "away": [
+   "Frosinone Calcio",
+   "Frosinone"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559602,
+  "lg": "L1",
+  "utc": "2026-12-11T19:45:00Z",
+  "home": [
+   "AJ Auxerre",
+   "Auxerre"
+  ],
+  "away": [
+   "Toulouse FC",
+   "Toulouse"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564783,
+  "lg": "LL",
+  "utc": "2026-12-11T20:00:00Z",
+  "home": [
+   "Elche CF",
+   "Elche"
+  ],
+  "away": [
+   "Sevilla FC",
+   "Sevilla FC"
   ],
   "hs": null,
   "as": null
