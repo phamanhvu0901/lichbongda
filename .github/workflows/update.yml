@@ -19,11 +19,17 @@ jobs:
         env:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+      - name: Lay doi hinh
+        run: node scripts/lineups.js
+        continue-on-error: true
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
       - name: Luu ket qua va dung lai trang
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add docs/results.json
+          if [ -f docs/lineups.json ]; then git add docs/lineups.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
