@@ -19,9 +19,14 @@ const ALIAS = {
   'Al Quwa Al Jawiya': ['Air Force', 'Al Quwa Al Jawiya SC'],
   'Neftchi': ['Neftchi Fargona', 'Neftchi Fergana'],
   'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police'],
+  'Brighton Hove': ['Brighton'],
+  'Olympique Lyon': ['Lyon'],
+  'Stade Rennais': ['Rennes'],
 };
 
 const DAILY_MAX = 70;      // gói miễn phí 100 lượt/ngày, chừa lại cho phần tỷ số AFC Elite
+const BACKFILL_MAX = 40;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
+const FRESH_MS = 6 * 36e5; // trận bắt đầu chưa quá 6 giờ được coi là trận mới
 const RUN_MAX = 20;        // số lượt tối đa mỗi lần chạy
 const MAX_TRIES = 5;       // số lần thử tối đa cho một trận
 const RETRY_MS = 25 * 60000;
@@ -87,7 +92,8 @@ function toTeam(team) {
   if (store.quota?.date !== today) store.quota = { date: today, used: 0 };
 
   let used = 0, changed = false;
-  const canCall = (n = 1) => used + n <= RUN_MAX && store.quota.used + n <= DAILY_MAX;
+  const canCall = (m, n = 1) => used + n <= RUN_MAX
+    && store.quota.used + n <= (now - m.t <= FRESH_MS ? DAILY_MAX : BACKFILL_MAX);
   const get = async path => {
     used++; store.quota.used++; changed = true;
     const res = await fetch(API + path, { headers: { 'x-rapidapi-key': key } });
@@ -108,7 +114,7 @@ function toTeam(team) {
       if (!state.id) {
         const date = m.utc.slice(0, 10), group = `${m.lg}|${date}`;
         if (!lists.has(group)) {
-          if (!canCall(2)) break;
+          if (!canCall(m, 2)) break;
           const data = (await get('/matches?' + new URLSearchParams({ ...LEAGUES[m.lg], date }))).data || [];
           console.log(`  ${m.lg} ${date}: Highlightly trả về ${data.length} trận`);
           lists.set(group, data);
@@ -122,7 +128,7 @@ function toTeam(team) {
         }
         state.id = found.id;
       }
-      if (!canCall()) break;
+      if (!canCall(m)) break;
       const body = await get(`/lineups/${state.id}`);
       const h = toTeam(body.homeTeam), a = toTeam(body.awayTeam);
       if (!h || !a) {
