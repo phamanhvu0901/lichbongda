@@ -1,4 +1,4 @@
-// Lấy đội hình từ Highlightly cho các trận sắp đá / vừa đá, lưu vào docs/lineups.json
+// Lấy đội hình và thống kê từ Highlightly cho các trận sắp đá / vừa đá, lưu vào docs/lineups.json
 const fs = require('fs');
 const FILE = 'docs/lineups.json';
 const API = 'https://soccer.highlightly.net';
@@ -24,14 +24,16 @@ const ALIAS = {
   'Stade Rennais': ['Rennes'],
 };
 
-const DAILY_MAX = 70;      // gói miễn phí 100 lượt/ngày, chừa lại cho phần tỷ số AFC Elite
-const BACKFILL_MAX = 40;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
+const DAILY_MAX = 85;      // gói miễn phí 100 lượt/ngày, chừa lại cho phần tỷ số AFC Elite
+const BACKFILL_MAX = 55;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
 const FRESH_MS = 6 * 36e5; // trận bắt đầu chưa quá 6 giờ được coi là trận mới
 const RUN_MAX = 20;        // số lượt tối đa mỗi lần chạy
 const MAX_TRIES = 5;       // số lần thử tối đa cho một trận
 const RETRY_MS = 25 * 60000;
 const BEFORE_MS = 40 * 60000;
-const LOOKBACK_MS = 4 * 864e5; // lấy bù các trận đã đá trong 4 ngày qua
+const LOOKBACK_MS = 7 * 864e5; // lấy bù các trận đã đá trong 7 ngày qua
+const STATS_AFTER_MS = 150 * 60000; // lấy thống kê sau giờ bóng lăn 150 phút (trận đã xong)
+const STATS_TRIES = 3;
 const KEEP_MS = 30 * 864e5;    // xóa đội hình cũ hơn 30 ngày cho file nhẹ
 
 const simple = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').replace(/ø/gi, 'o')
@@ -66,12 +68,16 @@ function fixtures() {
   return [...unique.values()];
 }
 
+// Một số tên API trả về còn mã HTML, ví dụ O&apos;Reilly
+const ENT = { amp: '&', apos: "'", quot: '"', '#39': "'", '#x27': "'" };
+const decode = s => String(s).replace(/&(amp|apos|quot|#39|#x27);/g, (_, k) => ENT[k]);
+
 // Đổi dữ liệu Highlightly sang đúng dạng LINEUPS của trang. Thiếu 11 người đá chính thì trả về null
 function toTeam(team) {
   const starters = (team?.initialLineup || []).flat().filter(p => p?.name);
   if (starters.length !== 11) return null;
   const all = [...starters, ...(team.substitutes || []).filter(p => p?.name)];
-  const clean = s => String(s).replace(/[(),<>]/g, ' ').replace(/\s+/g, ' ').trim();
+  const clean = s => decode(s).replace(/[(),<>]/g, ' ').replace(/\s+/g, ' ').trim();
   const players = all.map(p => {
     const pos = String(p.position || '').toLowerCase();
     return ['goalkeeper', 'defender', 'midfielder', 'forward'].includes(pos) ? `${clean(p.name)} (${pos})` : clean(p.name);
@@ -79,6 +85,45 @@ function toTeam(team) {
   const numbers = Object.fromEntries(all.filter(p => Number.isInteger(p.number)).map(p => [clean(p.name), { n: p.number }]));
   const formation = /^\d(-\d){1,4}$/.test(team.formation || '') ? team.formation : undefined;
   return { players, numbers, formation };
+}
+
+// Thống kê hiển thị trên trang, theo thứ tự: [tên bên Highlightly, nhãn tiếng Việt]
+const STATS = [
+  ['Possession', 'Kiểm soát bóng'], ['Expected Goals', 'Bàn thắng kỳ vọng (xG)'], ['Total shots', 'Số cú sút'],
+  ['Shots on target', 'Sút trúng đích'], ['Shots off target', 'Sút ra ngoài'], ['Blocked shots', 'Sút bị chặn'],
+  ['Big Chances Created', 'Cơ hội lớn'], ['Corners', 'Phạt góc'], ['Offsides', 'Việt vị'],
+  ['Total passes', 'Số đường chuyền'], ['Pass accuracy', 'Chuyền chính xác'], ['Tackles', 'Tắc bóng'],
+  ['Interceptions', 'Cắt bóng'], ['Goalkeeper saves', 'Thủ môn cứu thua'], ['Fouls', 'Phạm lỗi'],
+  ['Yellow cards', 'Thẻ vàng'], ['Red cards', 'Thẻ đỏ'],
+];
+function statMap(team) {
+  const v = {};
+  for (const s of team?.statistics || []) {
+    const n = Number(s.value);
+    if (s.value !== null && s.value !== '' && Number.isFinite(n)) v[s.displayName] = n;
+  }
+  if (v.Possession <= 1) v.Possession *= 100;
+  // Hai chỉ số API không trả sẵn, tự tính từ các chỉ số khác
+  const sum = (...k) => k.every(x => x in v) ? k.reduce((a, x) => a + v[x], 0) : undefined;
+  v['Total shots'] ??= sum('Shots within penalty area', 'Shots outside penalty area')
+    ?? sum('Shots on target', 'Shots off target', 'Blocked shots');
+  if (v['Total passes'] > 0 && 'Successful passes' in v) v['Pass accuracy'] = v['Successful passes'] / v['Total passes'] * 100;
+  return v;
+}
+// Trả về các dòng [nhãn, chủ nhà, đội khách, đơn vị]; chưa có dữ liệu thì trả về null
+function toStats(body, m) {
+  const teams = Array.isArray(body) ? body : [];
+  if (teams.length !== 2) return null;
+  const swapped = same(m.away, teams[0].team?.name || '') || same(m.home, teams[1].team?.name || '');
+  const [h, a] = (swapped ? [teams[1], teams[0]] : teams).map(statMap);
+  const rows = [];
+  for (const [name, label] of STATS) {
+    if (h[name] === undefined || a[name] === undefined) continue;
+    const percent = name === 'Possession' || name === 'Pass accuracy';
+    const round = x => percent ? Math.round(x) : Math.round(x * 100) / 100;
+    rows.push([label, round(h[name]), round(a[name]), percent ? '%' : '']);
+  }
+  return rows.length ? rows : null;
 }
 
 (async () => {
@@ -89,9 +134,15 @@ function toTeam(team) {
   const store = read(FILE, {});
   store.matches ||= {};
   store.tries ||= {};
+  // Sửa tên đã lưu từ các lần chạy trước
+  const before = JSON.stringify(store.matches);
+  for (const { data } of Object.values(store.matches)) {
+    for (const side of ['h', 'a']) data[side] = data[side].map(decode);
+    for (const side of ['ih', 'ia']) data[side] = Object.fromEntries(Object.entries(data[side] || {}).map(([k, v]) => [decode(k), v]));
+  }
   if (store.quota?.date !== today) store.quota = { date: today, used: 0 };
 
-  let used = 0, changed = false;
+  let used = 0, changed = JSON.stringify(store.matches) !== before;
   const canCall = (m, n = 1) => used + n <= RUN_MAX
     && store.quota.used + n <= (now - m.t <= FRESH_MS ? DAILY_MAX : BACKFILL_MAX);
   const get = async path => {
@@ -101,50 +152,74 @@ function toTeam(team) {
     return res.json();
   };
 
+  const ready = (s, max) => !s || (s.n < max && now - s.last >= RETRY_MS);
+  const needLineup = m => !store.matches[m.key] && ready(store.tries[m.key], MAX_TRIES);
+  const needStats = m => {
+    const saved = store.matches[m.key];
+    return now - m.t >= STATS_AFTER_MS && !saved?.data.st && ready(saved?.sx, STATS_TRIES);
+  };
   const pending = fixtures()
-    .filter(m => LEAGUES[m.lg] && !store.matches[m.key] && now >= m.t - BEFORE_MS && now - m.t <= LOOKBACK_MS)
-    .filter(m => { const s = store.tries[m.key]; return !s || (s.n < MAX_TRIES && now - s.last >= RETRY_MS); })
+    .filter(m => LEAGUES[m.lg] && now >= m.t - BEFORE_MS && now - m.t <= LOOKBACK_MS)
+    .filter(m => needLineup(m) || (store.matches[m.key] && needStats(m)))
     .sort((a, b) => b.t - a.t); // trận mới nhất trước
   console.log(`Đội hình: ${pending.length} trận đang chờ`);
 
   const lists = new Map();
+  // Tìm mã trận bên Highlightly. Trả về mã, null nếu không khớp, undefined nếu hết lượt
+  const findId = async m => {
+    const date = m.utc.slice(0, 10), group = `${m.lg}|${date}`;
+    if (!lists.has(group)) {
+      if (!canCall(m, 2)) return undefined;
+      const data = (await get('/matches?' + new URLSearchParams({ ...LEAGUES[m.lg], date }))).data || [];
+      console.log(`  ${m.lg} ${date}: Highlightly trả về ${data.length} trận`);
+      lists.set(group, data);
+    }
+    const found = lists.get(group).find(x => same(m.home, x.homeTeam.name) && same(m.away, x.awayTeam.name));
+    if (!found) console.log(`  Chưa khớp: ${m.home[0]} - ${m.away[0]}. Tên bên Highlightly: ${lists.get(group).map(x => `${x.homeTeam.name} - ${x.awayTeam.name}`).join('; ') || '(trống)'}`);
+    return found ? found.id : null;
+  };
   try {
     for (const m of pending) {
-      const state = store.tries[m.key] || { n: 0, last: 0, t: m.t };
-      if (!state.id) {
-        const date = m.utc.slice(0, 10), group = `${m.lg}|${date}`;
-        if (!lists.has(group)) {
-          if (!canCall(m, 2)) break;
-          const data = (await get('/matches?' + new URLSearchParams({ ...LEAGUES[m.lg], date }))).data || [];
-          console.log(`  ${m.lg} ${date}: Highlightly trả về ${data.length} trận`);
-          lists.set(group, data);
-        }
-        const found = lists.get(group).find(x => same(m.home, x.homeTeam.name) && same(m.away, x.awayTeam.name));
-        if (!found) {
-          console.log(`  Chưa khớp: ${m.home[0]} - ${m.away[0]}. Tên bên Highlightly: ${lists.get(group).map(x => `${x.homeTeam.name} - ${x.awayTeam.name}`).join('; ') || '(trống)'}`);
-          store.tries[m.key] = { ...state, n: state.n + 1, last: now };
-          changed = true;
+      if (needLineup(m)) {
+        const state = store.tries[m.key] || { n: 0, last: 0, t: m.t };
+        const failed = () => { store.tries[m.key] = { ...state, n: state.n + 1, last: now }; changed = true; };
+        state.id ||= await findId(m);
+        if (state.id === undefined) break;
+        if (state.id === null) { failed(); continue; }
+        if (!canCall(m)) break;
+        const body = await get(`/lineups/${state.id}`);
+        const h = toTeam(body.homeTeam), a = toTeam(body.awayTeam);
+        if (!h || !a) {
+          console.log(`  Chưa có đội hình: ${m.home[0]} - ${m.away[0]}`);
+          failed();
           continue;
         }
-        state.id = found.id;
+        store.matches[m.key] = {
+          lg: m.lg, utc: m.utc, home: m.home, away: m.away, id: state.id,
+          data: {
+            h: h.players, a: a.players, fh: h.formation, fa: a.formation, ih: h.numbers, ia: a.numbers,
+            src: 'Highlightly', url: 'https://highlightly.net',
+          },
+        };
+        delete store.tries[m.key];
+        console.log(`  Đã lấy đội hình: ${m.home[0]} - ${m.away[0]}`);
+      }
+      if (!needStats(m)) continue;
+      const saved = store.matches[m.key];
+      const tried = () => { saved.sx = { n: (saved.sx?.n || 0) + 1, last: now }; changed = true; };
+      if (!saved.id) {
+        const id = await findId(m);
+        if (id === undefined) break;
+        if (id === null) { tried(); continue; }
+        saved.id = id;
       }
       if (!canCall(m)) break;
-      const body = await get(`/lineups/${state.id}`);
-      const h = toTeam(body.homeTeam), a = toTeam(body.awayTeam);
-      if (!h || !a) {
-        console.log(`  Chưa có đội hình: ${m.home[0]} - ${m.away[0]}`);
-        store.tries[m.key] = { ...state, n: state.n + 1, last: now };
-        continue;
-      }
-      store.matches[m.key] = {
-        lg: m.lg, utc: m.utc, home: m.home, away: m.away,
-        data: {
-          h: h.players, a: a.players, fh: h.formation, fa: a.formation, ih: h.numbers, ia: a.numbers,
-          src: 'Highlightly', url: 'https://highlightly.net',
-        },
-      };
-      delete store.tries[m.key];
-      console.log(`  Đã lấy: ${m.home[0]} - ${m.away[0]}`);
+      tried();
+      const rows = toStats(await get(`/statistics/${saved.id}`), m);
+      if (!rows) { console.log(`  Chưa có thống kê: ${m.home[0]} - ${m.away[0]}`); continue; }
+      saved.data.st = rows;
+      delete saved.sx;
+      console.log(`  Đã lấy thống kê: ${m.home[0]} - ${m.away[0]} (${rows.length} chỉ số)`);
     }
   } finally {
     // Lưu cả khi lỗi giữa chừng để không mất số lượt đã dùng
