@@ -711,9 +711,10 @@ function openMatch(i){
     const H=teamCol(m.h,L.h),A=teamCol(m.a,L.a);
     body=`<h4>Đội hình ra sân</h4>${lineupBlock(m,L,H,A)}`;
     if(L.h.length>11||L.a.length>11)body+=`<h4>Cầu thủ dự bị (danh sách có thể chưa đầy đủ)</h4><div class="cols">${H.bn}${A.bn}</div>`;
-    if(L.sh)body+=`<h4>Thống kê trận đấu</h4>`+STATS.map(([label,suf],k)=>L.sh[k]==null||L.sa[k]==null?'':statRow(label,L.sh[k],L.sa[k],suf)).join('');
+    if(L.st)body+=`<h4>Thống kê trận đấu</h4>`+L.st.map(([label,a,b,suf])=>statRow(esc(label),+a,+b,suf==='%'?'%':'')).join('');
+    else if(L.sh)body+=`<h4>Thống kê trận đấu</h4>`+STATS.map(([label,suf],k)=>L.sh[k]==null||L.sa[k]==null?'':statRow(label,L.sh[k],L.sa[k],suf)).join('');
     body+=L.url
-      ?`<p class="note">Nguồn đội hình: <a href="${L.url}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(L.src)}</a>. ${L.fh&&L.fa?'':'Chưa đủ dữ liệu vị trí để xếp sơ đồ sân. '}Chưa có thống kê cho trận này.</p>`
+      ?`<p class="note">Nguồn dữ liệu: <a href="${L.url}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(L.src)}</a>. ${L.fh&&L.fa?'':'Chưa đủ dữ liệu vị trí để xếp sơ đồ sân. '}${L.st||L.sh?'':'Chưa có thống kê cho trận này.'}</p>`
       :`<p class="note">Dữ liệu chốt ngày ${UPDATED}. TM: thủ môn · HV: hậu vệ · TV: tiền vệ · TĐ: tiền đạo.</p>`;
   }else{
     const pub=m.t-60*60000;
