@@ -718,8 +718,8 @@ function openMatch(i){
   }else{
     const pub=m.t-60*60000;
     body=done||live||waiting
-      ?`<div class="pend"><b>Chưa có dữ liệu đội hình cho trận này.</b><br>Bạn có thể nhắn Claude: "cập nhật đội hình ${esc(m.h)} – ${esc(m.a)}" để bổ sung vào trang nếu có dữ liệu.</div>`
-      :`<div class="pend"><b>Đội hình chưa được công bố.</b><br>Thông thường các CLB công bố đội hình ra sân khoảng 60 phút trước giờ bóng lăn, tức khoảng <b>${fTime.format(pub)} ngày ${fDate.format(pub).replace(/^[^,]+,\s*/,'')}</b> (GMT+7).<br>Sau thời điểm đó, nhắn Claude "cập nhật đội hình ${esc(m.h)} – ${esc(m.a)}" để trang hiển thị đội hình mới.</div>`;
+      ?`<div class="pend"><b>Chưa có dữ liệu đội hình cho trận này.</b><br>Trang sẽ tự bổ sung nếu nguồn dữ liệu có đội hình.</div>`
+      :`<div class="pend"><b>Đội hình chưa được công bố.</b><br>Thông thường các CLB công bố đội hình ra sân khoảng 60 phút trước giờ bóng lăn, tức khoảng <b>${fTime.format(pub)} ngày ${fDate.format(pub).replace(/^[^,]+,\s*/,'')}</b> (GMT+7).<br>Trang sẽ tự hiển thị khi nguồn dữ liệu có đội hình, có thể trễ vài chục phút.</div>`;
   }
   modal.innerHTML=`<div class="mh"><button class="x" id="closeM" aria-label="Đóng">✕</button>
     <div class="lgn">${LG[m.lg]}</div>
@@ -780,7 +780,24 @@ async function loadResults(){
     if(res.ok){applyResults(await res.json());drawAll()}
   }catch(e){console.warn('Không đọc được results.json',e)}
 }
-loadResults();setInterval(loadResults,5*60000);
+// ---- Đội hình tự động (lineups.json do GitHub Actions tạo). Đội hình nhập tay trong LINEUPS được ưu tiên
+async function loadLineups(){
+  try{
+    const res=await fetch('lineups.json',{cache:'no-store'});
+    if(!res.ok)return;
+    for(const r of Object.values((await res.json()).matches||{})){
+      const t=Date.parse(r.utc);
+      const m=M.find(x=>x.lg===r.lg&&Math.abs(x.t-t)<36*36e5&&sameTeam(x.h,r.home)&&sameTeam(x.a,r.away));
+      if(!m)continue;
+      const k=m.h+'|'+m.a;
+      if(!LINEUPS[k]||LINEUPS[k].auto)LINEUPS[k]={...r.data,auto:true};
+    }
+    drawList();
+  }catch(e){console.warn('Không đọc được lineups.json',e)}
+}
+// Đọc tỷ số trước để các trận mới đã có trong danh sách, rồi mới gắn đội hình
+const refresh=()=>loadResults().then(loadLineups);
+refresh();setInterval(refresh,5*60000);
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"af36f5dd0b4d43c1abd8db93d755b144","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
