@@ -194,8 +194,8 @@ input[type=search]:focus-visible{outline:2px solid var(--accent);outline-offset:
 
 <script>
 const TZ='Asia/Ho_Chi_Minh';
-const UPDATED='26/11/2026';
-const LG={VL:'V.League 1',EPL:'Ngoại hạng Anh',LL:'La Liga',SA:'Serie A',BL:'Bundesliga',L1:'Ligue 1',UCL:'Champions League',ACLE:'AFC Champions League Elite'};
+const UPDATED='03/12/2026';
+const LG={VL:'V.League 1',EPL:'Ngoại hạng Anh',LL:'La Liga',SA:'Serie A',BL:'Bundesliga',L1:'Ligue 1',UCL:'Champions League',ACLE:'AFC Champions League Elite',ACL2:'AFC Champions League Two'};
 // Dạng: giải|chủ nhà|khách|giờ UTC|bàn chủ|bàn khách (để trống nếu chưa đá)
 const RAW=`
 EPL|Man City|Fulham|2026-11-21T12:30|1|1
@@ -367,6 +367,12 @@ ACLE|Al Sadd|Al Quwa Al Jawiya|2026-12-07T18:15||
 ACLE|Esteghlal|Neftchi|2026-12-07T18:15||
 ACLE|Al Gharafa|Al Nassr|2026-12-08T16:00||
 ACLE|Al Ahli|Shabab Al Ahli|2026-12-08T18:15||
+ACL2|Thể Công Viettel|Melbourne Victory|2026-09-16T12:15|1|1
+ACL2|Persib Bandung|Thể Công Viettel|2026-10-14T12:15|1|0
+ACL2|Thể Công Viettel|FC Seoul|2026-10-28T12:15|0|5
+ACL2|FC Seoul|Thể Công Viettel|2026-11-04T10:00|3|0
+ACL2|Melbourne Victory|Thể Công Viettel|2026-11-25T07:45|0|0
+ACL2|Thể Công Viettel|Persib Bandung|2026-12-02T10:00|0|1
 `;
 // Chuẩn hóa tên CLB giữa các giải để một CLB chỉ có một tên
 const ALIAS={'Leverkusen':'Bayer Leverkusen','Dortmund':'Borussia Dortmund','Stuttgart':'VfB Stuttgart','Gladbach':'M\'gladbach','Roma':'AS Roma','Inter':'Inter Milan','Lens':'RC Lens','Lyon':'Olympique Lyon','Marseille':'Olympique Marseille','Monaco':'AS Monaco','Lille':'Lille OSC','Porto':'FC Porto','Barcelona':'FC Barcelona','PSG':'Paris Saint-Germain'};
@@ -506,7 +512,7 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLow
 const clubBtn=c=>`<button class="club" data-club="${esc(c)}" aria-pressed="${S.fav.has(c)}">${crest(c)}<span>${esc(c)}</span><span class="star">${S.fav.has(c)?'★':'☆'}</span></button>`;
 function drawClubs(){
   const q=norm(S.q.trim());
-  if(!q){clubList.innerHTML='<div style="color:var(--mute);font-size:13px">Gõ tên câu lạc bộ (V.League 1, Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, AFC Champions League Elite) rồi bấm ngôi sao để theo dõi.</div>';}
+  if(!q){clubList.innerHTML='<div style="color:var(--mute);font-size:13px">Gõ tên câu lạc bộ (V.League 1, Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, AFC Champions League Elite, AFC Champions League Two) rồi bấm ngôi sao để theo dõi.</div>';}
   else{
     const r=[...clubs.keys()].filter(c=>norm(c).includes(q)).sort();
     clubList.innerHTML=r.length?r.map(clubBtn).join(''):'<div style="color:var(--mute);font-size:13px">Không tìm thấy CLB phù hợp.</div>';
@@ -616,6 +622,8 @@ const CLUB_COLORS={
   "Hà Nội":["#5b2d90","#ffd200"],"Sông Lam Nghệ An":["#ffd200","#1d4f91"],"Thanh Hóa":["#ffd200","#c8102e"],"Bắc Ninh":["#1d4f91","#ffffff"],"CA TP.HCM":["#c8102e","#ffd200"],"Công an Hà Nội":["#c8102e","#ffd200"],"HAGL":["#ffffff","#00843d"],"Hải Phòng":["#d71920","#ffffff"],"Hồng Lĩnh Hà Tĩnh":["#c8102e","#ffffff"],"Ninh Bình":["#c9a227","#15171b"],"SHB Đà Nẵng":["#f58220","#ffffff"],"Thép Xanh Nam Định":["#ffffff","#1d4f91"],"Thể Công Viettel":["#c8102e","#ffffff"],"Đồng Nai":["#00843d","#ffffff"],
   // AFC Champions League Elite (màu tạm chọn, nên kiểm tra lại)
   "Neftchi":["#ffd200","#15171b"],"Al Hilal":["#0050a0","#ffffff"],"Al Ain":["#5b2b82","#ffffff"],"Esteghlal":["#0057b8","#ffffff"],"Tractor":["#c8102e","#ffffff"],"Al Wasl":["#ffd200","#15171b"],"Al Shamal":["#1d4f91","#ffffff"],"Al Ahli":["#00843d","#ffffff"],"Al Ittihad":["#ffd200","#15171b"],"Pakhtakor":["#ffd200","#0057b8"],"Al Quwa Al Jawiya":["#0057b8","#ffffff"],"Al Gharafa":["#ffd200","#0057b8"],"Newcastle Jets":["#1d2f5c","#ffd200"],"Kashiwa Reysol":["#ffd200","#15171b"],"Daejeon Hana Citizen":["#6b1e3c","#00843d"],"Beijing Guoan":["#00843d","#ffffff"],"Kyoto Sanga":["#5b2b82","#ffffff"],"Pohang Steelers":["#c8102e","#15171b"],"Vissel Kobe":["#8e1f2f","#ffffff"],"Shanghai Port":["#c8102e","#ffffff"],"Buriram United":["#0a2a66","#ffffff"],"Ratchaburi":["#f58220","#15171b"],"Johor Darul Ta'zim":["#c8102e","#1c2c5b"],"Shabab Al Ahli":["#c8102e","#ffffff"],"Al Qadsiah":["#c8102e","#ffd200"],"Al Nassr":["#ffd200","#0050a0"],"Al Sadd":["#ffffff","#15171b"],"Kashima Antlers":["#b50e30","#1c2c5b"],"Jeonbuk Hyundai Motors":["#00843d","#ffffff"],"Gamba Osaka":["#0057b8","#15171b"],"Port FC":["#f58220","#1c2c5b"],
+  // AFC Champions League Two, đối thủ của Thể Công Viettel (màu tạm chọn, nên kiểm tra lại)
+  "FC Seoul":["#15171b","#c8102e"],"Melbourne Victory":["#1d2f5c","#ffffff"],"Persib Bandung":["#0057b8","#ffffff"],
 };
 const rgb=h=>{h=h.slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 // khoảng cách màu (công thức redmean): càng nhỏ càng giống nhau
@@ -745,7 +753,7 @@ function tick(){
 setInterval(tick,1000);
 // Mỗi phút: tự chuyển trận đã bắt đầu / kết thúc sang đúng mục và tính lại "trận tiếp theo"
 setInterval(()=>{drawNext();drawList()},60000);
-stamp.textContent=`Lịch & kết quả 6 giải châu Âu được cập nhật tự động; V.League và AFC Champions League Elite được nhập tay (AFC Elite chốt ngày 28/11/2026, từ lượt 5). Giờ đếm ngược, ngày/giờ trận và phân loại "sắp diễn ra / kết quả" luôn tự tính theo giờ thực tại Việt Nam.`;
+stamp.textContent=`Lịch & kết quả 6 giải châu Âu được cập nhật tự động; V.League và AFC Champions League Elite được nhập tay (AFC Elite chốt ngày 28/11/2026, từ lượt 5); AFC Champions League Two chỉ gồm các trận của Thể Công Viettel (lịch nhập tay, tỷ số tự lấy sau trận). Giờ đếm ngược, ngày/giờ trận và phân loại "sắp diễn ra / kết quả" luôn tự tính theo giờ thực tại Việt Nam.`;
 document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===S.tab));
 drawAll();tick();
 // ---- Tỷ số tự động (results.json do GitHub Actions tạo)
