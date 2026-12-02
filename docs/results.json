@@ -1721,8 +1721,8 @@
    "Ipswich Town FC",
    "Ipswich Town"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 0
  },
  {
   "id": 564855,
@@ -3265,6 +3265,291 @@
   "away": [
    "Real Racing Club de Santander",
    "Santander"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558498,
+  "lg": "SA",
+  "utc": "2026-12-13T11:30:00Z",
+  "home": [
+   "SS Lazio",
+   "Lazio"
+  ],
+  "away": [
+   "AS Roma",
+   "Roma"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564787,
+  "lg": "LL",
+  "utc": "2026-12-13T13:00:00Z",
+  "home": [
+   "Club Atlético de Madrid",
+   "Atleti"
+  ],
+  "away": [
+   "Valencia CF",
+   "Valencia"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558495,
+  "lg": "SA",
+  "utc": "2026-12-13T14:00:00Z",
+  "home": [
+   "FC Internazionale Milano",
+   "Inter"
+  ],
+  "away": [
+   "Torino FC",
+   "Torino"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559601,
+  "lg": "L1",
+  "utc": "2026-12-13T14:00:00Z",
+  "home": [
+   "FC Lorient",
+   "Lorient"
+  ],
+  "away": [
+   "Lille OSC",
+   "Lille"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560682,
+  "lg": "EPL",
+  "utc": "2026-12-13T14:00:00Z",
+  "home": [
+   "Sunderland AFC",
+   "Sunderland"
+  ],
+  "away": [
+   "Nottingham Forest FC",
+   "Nottingham"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560685,
+  "lg": "EPL",
+  "utc": "2026-12-13T14:00:00Z",
+  "home": [
+   "Brighton & Hove Albion FC",
+   "Brighton Hove"
+  ],
+  "away": [
+   "Everton FC",
+   "Everton"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560688,
+  "lg": "EPL",
+  "utc": "2026-12-13T14:00:00Z",
+  "home": [
+   "Arsenal FC",
+   "Arsenal"
+  ],
+  "away": [
+   "AFC Bournemouth",
+   "Bournemouth"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565889,
+  "lg": "BL",
+  "utc": "2026-12-13T14:30:00Z",
+  "home": [
+   "1. FSV Mainz 05",
+   "Mainz"
+  ],
+  "away": [
+   "SC Freiburg",
+   "Freiburg"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564781,
+  "lg": "LL",
+  "utc": "2026-12-13T15:15:00Z",
+  "home": [
+   "RC Deportivo La Coruña",
+   "Deportivo"
+  ],
+  "away": [
+   "Athletic Club",
+   "Athletic"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559600,
+  "lg": "L1",
+  "utc": "2026-12-13T16:15:00Z",
+  "home": [
+   "Stade Rennais FC 1901",
+   "Stade Rennais"
+  ],
+  "away": [
+   "AS Monaco FC",
+   "Monaco"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560687,
+  "lg": "EPL",
+  "utc": "2026-12-13T16:30:00Z",
+  "home": [
+   "Coventry City FC",
+   "Coventry City"
+  ],
+  "away": [
+   "Aston Villa FC",
+   "Aston Villa"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565891,
+  "lg": "BL",
+  "utc": "2026-12-13T16:30:00Z",
+  "home": [
+   "TSG 1899 Hoffenheim",
+   "Hoffenheim"
+  ],
+  "away": [
+   "FC Bayern München",
+   "Bayern"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558493,
+  "lg": "SA",
+  "utc": "2026-12-13T17:00:00Z",
+  "home": [
+   "Parma Calcio 1913",
+   "Parma"
+  ],
+  "away": [
+   "ACF Fiorentina",
+   "Fiorentina"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564786,
+  "lg": "LL",
+  "utc": "2026-12-13T17:30:00Z",
+  "home": [
+   "Real Sociedad de Fútbol",
+   "Real Sociedad"
+  ],
+  "away": [
+   "Getafe CF",
+   "Getafe"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565885,
+  "lg": "BL",
+  "utc": "2026-12-13T18:30:00Z",
+  "home": [
+   "SV Werder Bremen",
+   "Bremen"
+  ],
+  "away": [
+   "Bayer 04 Leverkusen",
+   "Leverkusen"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560683,
+  "lg": "EPL",
+  "utc": "2026-12-13T19:00:00Z",
+  "home": [
+   "Crystal Palace FC",
+   "Crystal Palace"
+  ],
+  "away": [
+   "Manchester United FC",
+   "Man United"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558489,
+  "lg": "SA",
+  "utc": "2026-12-13T19:45:00Z",
+  "home": [
+   "SSC Napoli",
+   "Napoli"
+  ],
+  "away": [
+   "AC Milan",
+   "Milan"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559594,
+  "lg": "L1",
+  "utc": "2026-12-13T19:45:00Z",
+  "home": [
+   "Olympique Lyonnais",
+   "Olympique Lyon"
+  ],
+  "away": [
+   "Olympique de Marseille",
+   "Marseille"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564780,
+  "lg": "LL",
+  "utc": "2026-12-13T20:00:00Z",
+  "home": [
+   "Real Madrid CF",
+   "Real Madrid"
+  ],
+  "away": [
+   "CA Osasuna",
+   "Osasuna"
   ],
   "hs": null,
   "as": null
