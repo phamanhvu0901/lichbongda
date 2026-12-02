@@ -20,7 +20,7 @@ const PROBE = { ACLE: 'AFC', VL: 'V.League' };
 const ALIAS = {
   'Al Quwa Al Jawiya': ['Air Force', 'Al Quwa Al Jawiya SC'],
   'Neftchi': ['Neftchi Fargona', 'Neftchi Fergana'],
-  'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police'],
+  'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police', 'Công An Nhân Dân'],
   'Brighton Hove': ['Brighton'],
   'Olympique Lyon': ['Lyon'],
   'Stade Rennais': ['Rennes'],
