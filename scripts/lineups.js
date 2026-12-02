@@ -12,15 +12,18 @@ const LEAGUES = {
   L1: { leagueName: 'Ligue 1', countryName: 'France' },
   UCL: { leagueName: 'UEFA Champions League' },
   VL: { leagueName: 'V.League 1', countryName: 'Vietnam' },
-  ACLE: { leagueName: 'AFC Champions League Elite' },
+  ACLE: { leagueName: 'AFC Champions League' }, // AFC Champions League Elite
+  ACL2: { leagueName: 'AFC Cup' },              // AFC Champions League Two (Highlightly vẫn gọi là AFC Cup)
 };
 // Giải chưa chắc tên đúng: khi trả về 0 trận sẽ dò theo từ khóa này
-const PROBE = { ACLE: 'AFC', VL: 'V.League' };
+const PROBE = { ACLE: 'AFC', ACL2: 'AFC', VL: 'V.League' };
 // Tên đội khác nhau giữa trang và Highlightly. Thêm vào đây khi log báo "Chưa khớp"
 const ALIAS = {
   'Al Quwa Al Jawiya': ['Air Force', 'Al Quwa Al Jawiya SC'],
   'Neftchi': ['Neftchi Fargona', 'Neftchi Fergana'],
   'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police', 'Công An Nhân Dân'],
+  'Kashima Antlers': ['Kashima'],
+  'Thể Công Viettel': ['Viettel', 'The Cong Viettel', 'The Cong-Viettel'],
   'Ninh Bình': ['Phú Dong', 'Phu Dong Ninh Binh'],
   'Brighton Hove': ['Brighton'],
   'Olympique Lyon': ['Lyon'],
@@ -55,11 +58,11 @@ const same = (names, api) => names.some(n => [n, ...(ALIAS[n] || [])].some(v => 
 
 const read = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
 
-// Trận châu Âu lấy từ results.json; V.League và AFC Elite đọc từ lịch nhập tay trong trang
+// Trận châu Âu lấy từ results.json; V.League, AFC Elite và AFC Two đọc từ lịch nhập tay trong trang
 function fixtures() {
   const list = read('docs/results.json', []).map(m => ({ lg: m.lg, utc: m.utc, home: m.home, away: m.away }));
   for (const line of fs.readFileSync('docs/index.html', 'utf8').split(/\r?\n/)) {
-    if (!/^(VL|ACLE)\|/.test(line)) continue;
+    if (!/^(VL|ACLE|ACL2)\|/.test(line)) continue;
     const [lg, h, a, iso] = line.split('|');
     list.push({ lg, utc: iso + ':00Z', home: [h], away: [a] });
   }
