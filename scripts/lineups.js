@@ -27,7 +27,7 @@ const ALIAS = {
 };
 
 const DAILY_MAX = 85;      // gói miễn phí 100 lượt/ngày, chừa lại cho phần tỷ số AFC Elite
-const BACKFILL_MAX = 55;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
+const BACKFILL_MAX = 75;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
 const FRESH_MS = 6 * 36e5; // trận bắt đầu chưa quá 6 giờ được coi là trận mới
 const RUN_MAX = 20;        // số lượt tối đa mỗi lần chạy
 const MAX_TRIES = 5;       // số lần thử tối đa cho một trận
