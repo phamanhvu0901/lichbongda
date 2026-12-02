@@ -14,6 +14,8 @@ const LEAGUES = {
   VL: { leagueName: 'V.League 1', countryName: 'Vietnam' },
   ACLE: { leagueName: 'AFC Champions League Elite' },
 };
+// Giải chưa chắc tên đúng: khi trả về 0 trận sẽ dò theo từ khóa này
+const PROBE = { ACLE: 'AFC', VL: 'V.League' };
 // Tên đội khác nhau giữa trang và Highlightly. Thêm vào đây khi log báo "Chưa khớp"
 const ALIAS = {
   'Al Quwa Al Jawiya': ['Air Force', 'Al Quwa Al Jawiya SC'],
@@ -173,6 +175,17 @@ function toStats(body, m) {
       const data = (await get('/matches?' + new URLSearchParams({ ...LEAGUES[m.lg], date }))).data || [];
       console.log(`  ${m.lg} ${date}: Highlightly trả về ${data.length} trận`);
       lists.set(group, data);
+      // Không có trận nào: dò tên giải đúng bên Highlightly (mỗi giải 1 lần/ngày) để sửa LEAGUES
+      store.probed ||= {};
+      if (!data.length && PROBE[m.lg] && store.probed[m.lg] !== today && canCall(m)) {
+        store.probed[m.lg] = today;
+        const word = PROBE[m.lg];
+        try {
+          const found = (await get('/leagues?' + new URLSearchParams({ leagueName: word }))).data || [];
+          console.log(`  Dò tên giải "${word}": ${found.length} kết quả`);
+          for (const l of found.slice(0, 15)) console.log(`    - ${l.name || l.leagueName} | ${l.countryName || l.country?.name || ''} | id ${l.id}`);
+        } catch (e) { console.log('  Không dò được tên giải:', e.message); }
+      }
     }
     const found = lists.get(group).find(x => same(m.home, x.homeTeam.name) && same(m.away, x.awayTeam.name));
     if (!found) console.log(`  Chưa khớp: ${m.home[0]} - ${m.away[0]}. Tên bên Highlightly: ${lists.get(group).map(x => `${x.homeTeam.name} - ${x.awayTeam.name}`).join('; ') || '(trống)'}`);
