@@ -38,6 +38,9 @@ async function addAfc(all, { lg, league }) {
     && !saved.some(m => m.home[0] === f.h && m.away[0] === f.a));
   if (!pending.length) { console.log(`${lg}: không có trận nào đang chờ tỷ số`); return; }
 
+  // Chỉ hỏi vào phút :00 và :30 (workflow chạy 10 phút/lần) để không tốn hết 100 lượt/ngày của Highlightly
+  if (new Date().getUTCMinutes() % 30 >= 10) { console.log(`${lg}: ${pending.length} trận chờ tỷ số, lượt này chưa hỏi Highlightly (30 phút hỏi 1 lần)`); return; }
+
   const dateOf = f => new Date(f.t).toISOString().slice(0, 10);
   // Tối đa 2 yêu cầu mỗi giải mỗi lần chạy, ưu tiên ngày mới nhất
   const dates = [...new Set(pending.map(dateOf))].sort().reverse().slice(0, 2);
