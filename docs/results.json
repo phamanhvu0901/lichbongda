@@ -3643,5 +3643,65 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 558497,
+  "lg": "SA",
+  "utc": "2026-12-14T17:30:00Z",
+  "home": [
+   "Atalanta BC",
+   "Atalanta"
+  ],
+  "away": [
+   "Genoa CFC",
+   "Genoa"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558496,
+  "lg": "SA",
+  "utc": "2026-12-14T19:45:00Z",
+  "home": [
+   "Juventus FC",
+   "Juventus"
+  ],
+  "away": [
+   "AC Monza",
+   "Monza"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560684,
+  "lg": "EPL",
+  "utc": "2026-12-14T20:00:00Z",
+  "home": [
+   "Hull City AFC",
+   "Hull City"
+  ],
+  "away": [
+   "Tottenham Hotspur FC",
+   "Tottenham"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564778,
+  "lg": "LL",
+  "utc": "2026-12-14T20:00:00Z",
+  "home": [
+   "RCD Espanyol de Barcelona",
+   "Espanyol"
+  ],
+  "away": [
+   "RC Celta de Vigo",
+   "Celta"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
