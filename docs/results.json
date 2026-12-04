@@ -2036,8 +2036,8 @@
    "AS Roma",
    "Roma"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 0
  },
  {
   "id": 559609,
@@ -2051,8 +2051,8 @@
    "Paris Saint-Germain FC",
    "PSG"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 2
  },
  {
   "id": 564770,
