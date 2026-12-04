@@ -1725,6 +1725,21 @@
   "as": 0
  },
  {
+  "id": -1387123976,
+  "lg": "ACLE",
+  "utc": "2026-12-01T10:00:00.000Z",
+  "home": [
+   "Pohang Steelers",
+   "Pohang Steelers"
+  ],
+  "away": [
+   "Shanghai Port",
+   "Shanghai Port"
+  ],
+  "hs": 2,
+  "as": 1
+ },
+ {
   "id": -1387123125,
   "lg": "ACLE",
   "utc": "2026-12-01T10:00:00.000Z",
