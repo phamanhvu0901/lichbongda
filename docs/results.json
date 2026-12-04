@@ -1725,6 +1725,21 @@
   "as": 0
  },
  {
+  "id": -1387123125,
+  "lg": "ACLE",
+  "utc": "2026-12-01T10:00:00.000Z",
+  "home": [
+   "Kashiwa Reysol",
+   "Kashiwa Reysol"
+  ],
+  "away": [
+   "Công an Hà Nội",
+   "Công an Hà Nội"
+  ],
+  "hs": 5,
+  "as": 0
+ },
+ {
   "id": -1387127380,
   "lg": "ACLE",
   "utc": "2026-12-01T12:15:00.000Z",
