@@ -16,6 +16,7 @@ const AFC_ALIAS = {
   'Jeonbuk Hyundai Motors': ['Jeonbuk Motors', 'Jeonbuk'],
   'Daejeon Hana Citizen': ['Daejeon Citizen', 'Daejeon'],
   'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police', 'Công An Nhân Dân'],
+  'Shanghai Port': ['Shanghai SIPG'],
   'Kashima Antlers': ['Kashima'],
   'Thể Công Viettel': ['Viettel', 'The Cong Viettel', 'The Cong-Viettel'],
 };
