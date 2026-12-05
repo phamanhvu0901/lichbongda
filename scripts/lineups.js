@@ -33,6 +33,11 @@ const ALIAS = {
   'Brighton Hove': ['Brighton'],
   'Olympique Lyon': ['Lyon'],
   'Stade Rennais': ['Rennes'],
+  'Leeds United': ['Leeds'],
+  'Coventry City': ['Coventry'],
+  'Ipswich Town': ['Ipswich'],
+  'Angers SCO': ['Angers'],
+  'Troyes': ['Estac Troyes'],
 };
 
 const DAILY_MAX = 40;      // gói miễn phí 100 lượt/ngày dùng chung với tỷ số AFC (update.js), nên chừa lại phần lớn
@@ -152,6 +157,11 @@ function toStats(body, m) {
     for (const side of ['ih', 'ia']) data[side] = Object.fromEntries(Object.entries(data[side] || {}).map(([k, v]) => [decode(k), v]));
   }
   if (store.quota?.date !== today) store.quota = { date: today, used: 0 };
+  // Sau khi thêm tên đội: cho thử lại (một lần duy nhất) các trận trước đó không khớp
+  if (store.aliasVersion !== 2) {
+    for (const [k, v] of Object.entries(store.tries)) if (!k.startsWith('VL|') && !v.id) delete store.tries[k];
+    store.aliasVersion = 2;
+  }
 
   let used = 0, changed = JSON.stringify(store.matches) !== before;
   const canCall = (m, n = 1) => used + n <= RUN_MAX

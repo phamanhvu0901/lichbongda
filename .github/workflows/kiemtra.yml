@@ -1,0 +1,21 @@
+name: Bao cao 7 gio sang
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 00:00 UTC = 07:00 giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node scripts/check.js
+      - run: gh issue create --title "$(cat title.txt)" --body-file report.md
+        env:
+          GH_TOKEN: ${{ github.token }}
