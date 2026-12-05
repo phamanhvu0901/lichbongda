@@ -2126,8 +2126,8 @@
    "Hamburger SV",
    "HSV"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 565877,
@@ -2141,8 +2141,8 @@
    "Borussia Mönchengladbach",
    "M'gladbach"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 1
  },
  {
   "id": 565879,
@@ -2156,8 +2156,8 @@
    "1. FSV Mainz 05",
    "Mainz"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 3
  },
  {
   "id": 565881,
@@ -2171,8 +2171,8 @@
    "TSG 1899 Hoffenheim",
    "Hoffenheim"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 1
  },
  {
   "id": 565883,
@@ -2186,23 +2186,8 @@
    "1. FC Köln",
    "1. FC Köln"
   ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": 560673,
-  "lg": "EPL",
-  "utc": "2026-12-05T15:00:00Z",
-  "home": [
-   "Manchester United FC",
-   "Man United"
-  ],
-  "away": [
-   "Coventry City FC",
-   "Coventry City"
-  ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 0
  },
  {
   "id": 560674,
@@ -2275,6 +2260,21 @@
   "away": [
    "AJ Auxerre",
    "Auxerre"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560673,
+  "lg": "EPL",
+  "utc": "2026-12-05T16:35:00Z",
+  "home": [
+   "Manchester United FC",
+   "Man United"
+  ],
+  "away": [
+   "Coventry City FC",
+   "Coventry City"
   ],
   "hs": null,
   "as": null
