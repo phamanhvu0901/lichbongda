@@ -1,8 +1,8 @@
-// Kiểm tra các trận đã xong trong 24 giờ qua (trừ V.League) và viết báo cáo vào report.md
+// Kiểm tra các trận đã xong trong khoảng 27 giờ qua (trừ V.League) và viết báo cáo vào report.md
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const DOCS = path.resolve('docs');
-const HOURS = +(process.env.HOURS || 24);
+const HOURS = +(process.env.HOURS || 27);
 
 const server = http.createServer((q, r) => {
   const f = path.join(DOCS, path.basename(q.url.split('?')[0]) || 'index.html');
@@ -51,7 +51,7 @@ server.listen(0, async () => {
     }
     const date = new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
     let title, body;
-    if (!rows.length) { title = `${date}: không có trận nào kết thúc`; body = 'Không có trận nào (trừ V.League) kết thúc trong 24 giờ qua.'; }
+    if (!rows.length) { title = `${date}: không có trận nào kết thúc`; body = 'Không có trận nào (trừ V.League) kết thúc trong khoảng 27 giờ qua.'; }
     else if (!bad.length) { title = `${date}: tất cả các trận đã cập nhật`; body = `✅ Tất cả ${rows.length} trận đã cập nhật đủ tỷ số, đội hình, thông số.`; }
     else { title = `${date}: ${bad.length} trận chưa cập nhật đủ`; body = `⚠️ ${bad.length}/${rows.length} trận chưa cập nhật đủ:\n\n${bad.join('\n')}`; }
     fs.writeFileSync('title.txt', title);
