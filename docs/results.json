@@ -2111,8 +2111,8 @@
    "Como 1907",
    "Como 1907"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 0
  },
  {
   "id": 565875,
@@ -2190,21 +2190,6 @@
   "as": null
  },
  {
-  "id": 560673,
-  "lg": "EPL",
-  "utc": "2026-12-05T15:00:00Z",
-  "home": [
-   "Manchester United FC",
-   "Man United"
-  ],
-  "away": [
-   "Coventry City FC",
-   "Coventry City"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 560674,
   "lg": "EPL",
   "utc": "2026-12-05T15:00:00Z",
@@ -2275,6 +2260,21 @@
   "away": [
    "AJ Auxerre",
    "Auxerre"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560673,
+  "lg": "EPL",
+  "utc": "2026-12-05T16:35:00Z",
+  "home": [
+   "Manchester United FC",
+   "Man United"
+  ],
+  "away": [
+   "Coventry City FC",
+   "Coventry City"
   ],
   "hs": null,
   "as": null
