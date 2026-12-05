@@ -2190,21 +2190,6 @@
   "as": 0
  },
  {
-  "id": 560673,
-  "lg": "EPL",
-  "utc": "2026-12-05T15:00:00Z",
-  "home": [
-   "Manchester United FC",
-   "Man United"
-  ],
-  "away": [
-   "Coventry City FC",
-   "Coventry City"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 560674,
   "lg": "EPL",
   "utc": "2026-12-05T15:00:00Z",
@@ -2231,7 +2216,7 @@
    "Hull City AFC",
    "Hull City"
   ],
-  "hs": 1,
+  "hs": 0,
   "as": 2
  },
  {
@@ -2246,8 +2231,8 @@
    "Crystal Palace FC",
    "Crystal Palace"
   ],
-  "hs": null,
-  "as": null
+  "hs": 3,
+  "as": 3
  },
  {
   "id": 564777,
@@ -2261,8 +2246,8 @@
    "Levante UD",
    "Levante"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 1
  },
  {
   "id": 559606,
@@ -2275,6 +2260,21 @@
   "away": [
    "AJ Auxerre",
    "Auxerre"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560673,
+  "lg": "EPL",
+  "utc": "2026-12-05T16:35:00Z",
+  "home": [
+   "Manchester United FC",
+   "Man United"
+  ],
+  "away": [
+   "Coventry City FC",
+   "Coventry City"
   ],
   "hs": null,
   "as": null
