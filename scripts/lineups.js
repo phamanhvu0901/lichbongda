@@ -19,6 +19,7 @@ const LEAGUES = {
 const PROBE = { ACLE: 'AFC', ACL2: 'AFC', VL: 'V.League' };
 // Tên đội khác nhau giữa trang và Highlightly. Thêm vào đây khi log báo "Chưa khớp"
 const ALIAS = {
+  'FC Bayern München': ['Bayern Munich'],
   'Al Quwa Al Jawiya': ['Air Force', 'Al Quwa Al Jawiya SC'],
   'Neftchi': ['Neftchi Fargona', 'Neftchi Fergana'],
   'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police', 'Công An Nhân Dân'],
