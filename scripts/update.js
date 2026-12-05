@@ -25,6 +25,19 @@ const simple = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, '
   .filter(w => w && !['fc', 'sc', 'sfc', 'cf', 'club'].includes(w)).join(' ');
 const same = (ours, api) => [ours, ...(AFC_ALIAS[ours] || [])].some(n => simple(n) === simple(api));
 
+// Khớp lỏng: tên bên này nằm trọn trong tên bên kia (Leeds / Leeds United). Chỉ dùng khi CẢ HAI đội cùng khớp
+const loose = (names, api) => names.some(n => {
+  const [s, l] = [simple(n).split(' '), simple(api).split(' ')].sort((p, q) => p.length - q.length);
+  return s[0] !== '' && s.every(w => l.includes(w));
+});
+// Khớp cả hai đội; nếu không có thì nhận trận duy nhất khớp một đội (mỗi đội chỉ đá một trận trong ngày)
+const pickMatch = (list, home, away) => {
+  const h = x => same(home, x.homeTeam.name), a = x => same(away, x.awayTeam.name);
+  const weak = list.filter(x => loose([home, ...(AFC_ALIAS[home] || [])], x.homeTeam.name) && loose([away, ...(AFC_ALIAS[away] || [])], x.awayTeam.name));
+  const one = list.filter(x => h(x) || a(x));
+  return list.find(x => h(x) && a(x)) || (weak.length === 1 ? weak[0] : one.length === 1 ? one[0] : undefined);
+};
+
 async function addAfc(all, { lg, league }) {
   const key = process.env.HIGHLIGHTLY_API_KEY;
   if (!key) { console.log(`${lg}: chưa có HIGHLIGHTLY_API_KEY, bỏ qua`); return; }
@@ -52,7 +65,7 @@ async function addAfc(all, { lg, league }) {
     const list = (await res.json()).data || [];
     console.log(`${lg} ${date}: Highlightly trả về ${list.length} trận`);
     for (const f of pending.filter(p => dateOf(p) === date)) {
-      const m = list.find(x => same(f.h, x.homeTeam.name) && same(f.a, x.awayTeam.name));
+      const m = pickMatch(list, f.h, f.a);
       if (!m) {
         console.log(`  Chưa khớp: ${f.h} - ${f.a}. Tên bên Highlightly: ${list.map(x => `${x.homeTeam.name} - ${x.awayTeam.name}`).join('; ') || '(trống)'}`);
         continue;

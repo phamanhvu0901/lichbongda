@@ -66,6 +66,24 @@ const alike = (a, b) => {
 };
 const same = (names, api) => names.some(n => [n, ...(ALIAS[n] || [])].some(v => alike(v, api)));
 
+// Khớp lỏng: tên bên này nằm trọn trong tên bên kia (Leeds / Leeds United). Chỉ dùng khi CẢ HAI đội cùng khớp
+const loose = (names, api) => names.some(n => {
+  const [s, l] = [simple(n).split(' '), simple(api).split(' ')].sort((p, q) => p.length - q.length);
+  return s[0] !== '' && s.every(w => l.includes(w));
+});
+// Ưu tiên trận khớp cả hai đội. Nếu không có: nhận trận khớp một đội (đúng sân), miễn là chỉ có đúng một trận như vậy,
+// vì trong một ngày mỗi đội chỉ đá một trận. Nhờ vậy một tên đội viết khác không làm mất đội hình
+const pickMatch = (list, home, away) => {
+  const h = x => same(home, x.homeTeam.name), a = x => same(away, x.awayTeam.name);
+  const both = list.find(x => h(x) && a(x));
+  if (both) return both;
+  const weak = list.filter(x => loose(home, x.homeTeam.name) && loose(away, x.awayTeam.name));
+  const one = weak.length === 1 ? weak : list.filter(x => h(x) || a(x));
+  if (one.length !== 1) return undefined;
+  console.log(`  Khớp gần đúng, nên thêm tên vào ALIAS: ${home[0]} - ${away[0]} = ${one[0].homeTeam.name} - ${one[0].awayTeam.name}`);
+  return one[0];
+};
+
 const read = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
 
 // Trận châu Âu lấy từ results.json; V.League, AFC Elite và AFC Two đọc từ lịch nhập tay trong trang
@@ -206,7 +224,7 @@ function toStats(body, m) {
         } catch (e) { console.log('  Không dò được tên giải:', e.message); }
       }
     }
-    const found = lists.get(group).find(x => same(m.home, x.homeTeam.name) && same(m.away, x.awayTeam.name));
+    const found = pickMatch(lists.get(group), m.home, m.away);
     if (!found) console.log(`  Chưa khớp: ${m.home[0]} - ${m.away[0]}. Tên bên Highlightly: ${lists.get(group).map(x => `${x.homeTeam.name} - ${x.awayTeam.name}`).join('; ') || '(trống)'}`);
     return found ? found.id : null;
   };
