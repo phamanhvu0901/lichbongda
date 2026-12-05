@@ -41,7 +41,7 @@ const ALIAS = {
 };
 
 const DAILY_MAX = 40;      // gói miễn phí 100 lượt/ngày dùng chung với tỷ số AFC (update.js), nên chừa lại phần lớn
-const BACKFILL_MAX = 32;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
+const BACKFILL_MAX = 30;   // lấy bù trận cũ chỉ dùng đến mức này, phần còn lại dành cho trận trong ngày
 const FRESH_MS = 6 * 36e5; // trận bắt đầu chưa quá 6 giờ được coi là trận mới
 const RUN_MAX = 20;        // số lượt tối đa mỗi lần chạy
 const MAX_TRIES = 5;       // số lần thử tối đa cho một trận
