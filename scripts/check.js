@@ -37,7 +37,10 @@ server.listen(0, async () => {
         // Tìm lịch sử thử lấy đội hình theo giải và giờ đá
         const near = Object.entries(store.tries || {}).filter(([k, v]) => k.startsWith(m.lg + '|') && Math.abs(v.t - m.t) < 60000);
         const own = near.length === 1 ? near[0][1] : null;
-        if (own && !own.id) why.push(`không tìm được trận bên Highlightly (thử ${own.n}/5 lần), thường do tên đội khác nhau`);
+        const q = store.quota || {};
+        const full = q.date === new Date().toISOString().slice(0, 10) && q.used >= 48;
+        if (full && (!own || own.n < 5)) why.push(`hết hạn mức gọi Highlightly hôm nay (${q.used} lượt), sẽ lấy tiếp khi hạn mức tính lại lúc 7:00 sáng`);
+        else if (own && !own.id) why.push(`không tìm được trận bên Highlightly (thử ${own.n}/5 lần), thường do tên đội khác nhau`);
         else if (own) why.push(`tìm được trận nhưng Highlightly chưa có đội hình (thử ${own.n}/5 lần)`);
         else why.push('chưa rõ; xem nhật ký bước "Lay doi hinh" trong tab Actions (có thể Highlightly chưa có dữ liệu hoặc hết lượt gọi)');
       }
