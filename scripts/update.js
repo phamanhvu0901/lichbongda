@@ -85,9 +85,9 @@ async function addAfc(all, { lg, league }) {
 (async () => {
   const key = process.env.FOOTBALL_DATA_KEY;
   if (!key) throw new Error('Thiếu secret FOOTBALL_DATA_KEY');
-  // Mỗi lần gọi tối đa 10 ngày: một lần lấy kết quả, một lần lấy lịch sắp tới
+  // Mỗi lần gọi tối đa 10 ngày: một lần lấy kết quả, ba lần lấy lịch sắp tới (nhìn trước 32 ngày)
   const matches = [];
-  for (const [from, to] of [[-7, 2], [2, 12]]) {
+  for (const [from, to] of [[-7, 2], [2, 12], [12, 22], [22, 32]]) {
     const url = `https://api.football-data.org/v4/matches?dateFrom=${day(from)}&dateTo=${day(to)}`;
     const res = await fetch(url, { headers: { 'X-Auth-Token': key } });
     if (!res.ok) throw new Error(`API lỗi ${res.status}: ${await res.text()}`);
