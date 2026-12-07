@@ -2745,6 +2745,51 @@
   "as": 1
  },
  {
+  "id": -1387134188,
+  "lg": "ACLE",
+  "utc": "2026-12-07T18:15:00.000Z",
+  "home": [
+   "Al Sadd",
+   "Al Sadd"
+  ],
+  "away": [
+   "Al Quwa Al Jawiya",
+   "Al Quwa Al Jawiya"
+  ],
+  "hs": 6,
+  "as": 1
+ },
+ {
+  "id": -1387133337,
+  "lg": "ACLE",
+  "utc": "2026-12-07T18:15:00.000Z",
+  "home": [
+   "Al Hilal",
+   "Al Hilal"
+  ],
+  "away": [
+   "Al Ain",
+   "Al Ain"
+  ],
+  "hs": 1,
+  "as": 0
+ },
+ {
+  "id": -1387132486,
+  "lg": "ACLE",
+  "utc": "2026-12-07T18:15:00.000Z",
+  "home": [
+   "Esteghlal",
+   "Esteghlal"
+  ],
+  "away": [
+   "Neftchi",
+   "Neftchi"
+  ],
+  "hs": 1,
+  "as": 1
+ },
+ {
   "id": 558503,
   "lg": "SA",
   "utc": "2026-12-07T19:45:00Z",
