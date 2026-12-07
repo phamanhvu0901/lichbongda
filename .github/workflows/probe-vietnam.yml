@@ -1,0 +1,20 @@
+name: Probe Vietnam
+on:
+  workflow_dispatch:
+  # Chạy ngay khi đẩy lên nhánh thử (nút chạy tay chỉ hiện khi workflow đã có trên main)
+  push:
+    branches: [doi-tuyen-viet-nam]
+    paths: ['.github/workflows/probe-vietnam.yml', 'scripts/probe-vietnam.js']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/probe-vietnam.js
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
