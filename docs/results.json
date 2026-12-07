@@ -2700,6 +2700,36 @@
   "as": 2
  },
  {
+  "id": -1387131635,
+  "lg": "ACLE",
+  "utc": "2026-12-07T16:00:00.000Z",
+  "home": [
+   "Al Wasl",
+   "Al Wasl"
+  ],
+  "away": [
+   "Al Ittihad",
+   "Al Ittihad"
+  ],
+  "hs": 4,
+  "as": 2
+ },
+ {
+  "id": -1387130784,
+  "lg": "ACLE",
+  "utc": "2026-12-07T16:00:00.000Z",
+  "home": [
+   "Al Qadsiah",
+   "Al Qadsiah"
+  ],
+  "away": [
+   "Al Shamal",
+   "Al Shamal"
+  ],
+  "hs": 3,
+  "as": 2
+ },
+ {
   "id": 558506,
   "lg": "SA",
   "utc": "2026-12-07T17:30:00Z",
