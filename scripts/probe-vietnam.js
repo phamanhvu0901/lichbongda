@@ -29,12 +29,14 @@ const describeMatch = m => `${m.date || m.startTime || '?'} | ${m.homeTeam?.name
     if (exact) teams.push(exact);
   }
   if (!teams.length) console.log('\nKHÔNG tìm thấy đội nào trùng tên chính xác.');
+  // Lần 1 thử teamId nhưng /matches báo "property teamId should not exist"; thử lọc theo đội nhà / đội khách
   for (const t of teams) {
-    const list = rows(await get('/matches', { teamId: t.id }));
-    console.log(`Trận của ${t.name} (teamId): ${list.length}`);
-    list.slice(0, 8).forEach(m => console.log('  ' + describeMatch(m)));
-    // In thử cấu trúc một trận để biết tên trường
-    if (list[0]) console.log('  Mẫu trường:', Object.keys(list[0]).join(', '));
+    for (const param of ['homeTeamId', 'awayTeamId']) {
+      const list = rows(await get('/matches', { [param]: t.id }));
+      console.log(`Trận của ${t.name} (${param}): ${list.length}`);
+      list.slice(0, 8).forEach(m => console.log('  ' + describeMatch(m)));
+      if (list[0]) console.log('  Mẫu trường:', Object.keys(list[0]).join(', '));
+    }
   }
   console.log(`\nĐã dùng ${used} yêu cầu.`);
 })().catch(e => { console.error(e.message); process.exit(1); });
