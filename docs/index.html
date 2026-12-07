@@ -198,7 +198,7 @@ input[type=search]:focus-visible{outline:2px solid var(--accent);outline-offset:
 <script>
 const TZ='Asia/Ho_Chi_Minh';
 const UPDATED='03/12/2026';
-const LG={VL:'V.League 1',EPL:'Ngoại hạng Anh',LL:'La Liga',SA:'Serie A',BL:'Bundesliga',L1:'Ligue 1',UCL:'Champions League',ACLE:'AFC Champions League Elite',ACL2:'AFC Champions League Two'};
+const LG={EPL:'Ngoại hạng Anh',LL:'La Liga',SA:'Serie A',BL:'Bundesliga',L1:'Ligue 1',UCL:'Champions League',ACLE:'AFC Champions League Elite',ACL2:'AFC Champions League Two'};
 // Dạng: giải|chủ nhà|khách|giờ UTC|bàn chủ|bàn khách (để trống nếu chưa đá)
 const RAW=`
 EPL|Man City|Fulham|2026-11-21T12:30|1|1
@@ -318,26 +318,6 @@ UCL|Lille|Bayern Munich|2026-11-25T20:00|2|1
 UCL|PSG|Roma|2026-11-25T20:00|2|2
 UCL|Sporting CP|Man United|2026-11-25T20:00|2|2
 UCL|Viking|Feyenoord|2026-12-08T17:45||
-VL|Thể Công Viettel|Sông Lam Nghệ An|2026-11-20T12:15|0|0
-VL|Thanh Hóa|HAGL|2026-11-20T10:00|2|1
-VL|Đồng Nai|Hà Nội|2026-11-21T11:00|1|3
-VL|Thép Xanh Nam Định|Hải Phòng|2026-11-21T11:00|2|1
-VL|SHB Đà Nẵng|Ninh Bình|2026-11-22T11:00|0|1
-VL|Hồng Lĩnh Hà Tĩnh|CA TP.HCM|2026-11-22T11:00|2|1
-VL|Thép Xanh Nam Định|Công an Hà Nội|2026-11-27T11:00|0|0
-VL|Sông Lam Nghệ An|Ninh Bình|2026-11-27T11:00||
-VL|Bắc Ninh|SHB Đà Nẵng|2026-11-28T11:00||
-VL|CA TP.HCM|HAGL|2026-11-28T11:00||
-VL|Hà Nội|Hồng Lĩnh Hà Tĩnh|2026-11-28T12:15||
-VL|Thanh Hóa|Đồng Nai|2026-11-29T10:00||
-VL|Hải Phòng|Thể Công Viettel|2026-11-29T11:00|3|2
-VL|CA TP.HCM|Thép Xanh Nam Định|2026-12-04T11:00||
-VL|HAGL|Đồng Nai|2026-12-05T10:00||
-VL|Bắc Ninh|Hồng Lĩnh Hà Tĩnh|2026-12-05T11:00||
-VL|Ninh Bình|Công an Hà Nội|2026-12-06T11:00||
-VL|Sông Lam Nghệ An|Thanh Hóa|2026-12-06T11:00||
-VL|Hà Nội|Hải Phòng|2026-12-06T12:15||
-VL|SHB Đà Nẵng|Thể Công Viettel|2026-12-07T11:00||
 ACLE|Neftchi|Al Hilal|2026-11-23T13:45|2|2
 ACLE|Al Ain|Esteghlal|2026-11-23T16:00|1|1
 ACLE|Tractor|Al Wasl|2026-11-23T16:00|1|5
@@ -449,12 +429,6 @@ const LINEUPS={
 "Paris FC|Angers":{"h":["Trapp, Kevin (goalkeeper)","Matondo, Rudy (midfielder)","Chergui, Samir (defender)","Coppola, Diego (defender)","Otavio (defender)","Lopez, Maxime (midfielder)","Lees-Melou, Pierre (midfielder)","Kebbal, Ilan (midfielder)","Zabi Gueu (midfielder)","Pagis, Pablo (forward)","Koleosho, Luca (forward)","Camara, Adama (midfielder)","Nkambadio, Obed (goalkeeper)","Krasso, Jean-Philippe (forward)","Mbow, Moustapha (defender)"],"a":["Lopes, Anthony (goalkeeper)","Arcus, Carlens (defender)","Camara, Ousmane (midfielder)","Gernigon, Mael (defender)","Kalulu, Joseph (defender)","Belkebla, Haris (midfielder)","Van den Boomen, Branco (midfielder)","Belkhdim, Yassin (midfielder)","Sbai, Amine (forward)","Bermont, Anthony (midfielder)","Simbakoli, Usman (forward)","Prosper, Peter (forward)","Bouffandeau, Jules (midfielder)","Sacko, Ianis (goalkeeper)","Louer, Marius (defender)"],"sh":[66,13,8,10,17,1],"sa":[34,5,1,2,12,1]},
 "Lorient|Rennes":{"h":["Mvogo, Yvon (goalkeeper)","Adjei, Nathaniel (defender)","Talbi, Montassar (defender)","Obaretin, Nosa Edward (defender)","Sylla, Dembo (defender)","Cadiou, Noah (midfielder)","Ebong, Arthur Avom (midfielder)","Kouassi, Arsene (defender)","Makengo, Jean-Victor (midfielder)","Bernardeau, Gabin (midfielder)","Aiyegun, Tosin (forward)","Kone, Mamadou (forward)","Le Bris, Theo (midfielder)","Balde, Ibrahima (forward)","Mbamba, Noah (midfielder)"],"a":["Samba, Brice (goalkeeper)","Reynolds, Bryan (defender)","Cresswell, Charlie (defender)","Oliveira, Goncalo (defender)","Rouault, Anthony (defender)","Rongier, Valentin (midfielder)","Altamari, Mousa (forward)","Szymanski, Sebastian (midfielder)","Camara, Mahdi (midfielder)","Nagida, Mahamadou (defender)","Dia, Boulaye (forward)","Belazzoug, Kilian (goalkeeper)","Do Marcolino, Henrick (forward)","Cisse, Djaoui (midfielder)","Ait Boudlal, Abdelhamid (defender)"],"sh":[49,9,3,7,11,2],"sa":[51,8,3,5,18,2]},
 "Olympique Marseille|Le Mans":{"h":["De Lange, Jeffrey (goalkeeper)","Weah, Timothy (forward)","Egan-Riley, CJ (defender)","Aguerd, Nayef (defender)","Garcia, Ulisses (defender)","Kondogbia, Geoffrey (midfielder)","Tocukvu, Nnadi (midfielder)","Harit, Amine (midfielder)","Abdelli, Himad (midfielder)","Paixao, Igor (forward)","Gouiri, Amine (forward)","Kamissoko, Nouhoum (midfielder)","Mmadi, Tadjidine (midfielder)","Bezahaf, Kelyann (defender)","Koum, Alexi (defender)"],"a":["Kocik, Nicolas (goalkeeper)","Bamba, Rayan (defender)","Yohou, Samuel (defender)","Voyer, Harold (defender)","Bretelle, Lucas (midfielder)","Buades, Lucas (forward)","Traore, Daouda (midfielder)","Rabillard, Antoine (forward)","Calodat, Lucas (forward)","Mafouta, Louis (forward)","Gueye, Dame (forward)","Harhouz, William (forward)","Torrente, Raul (defender)","Kharroubi, Adnane (defender)","Boisse, Noa (defender)"],"sh":[56,9,5,2,13,3],"sa":[44,14,8,5,11,4]},
-"Thể Công Viettel|Sông Lam Nghệ An":{"h":["Văn Việt","Hoàng Minh","Văn Nam","Alves","Tuấn Tài","Ngọc Tân","Andre Luiz","Việt Hưng","Khuất Văn Khang","Hoàng Khanh","Hernandes"],"a":["Cao Văn Bình","Thanh Đức","Nguyên Hoàng","Jairo Filho","Bá Quyền","Quang Vinh","Quang Tú","Abdel Amine Trần","Văn Lắm","Long Vũ","Luiz Guilherme"],"src":"bongda.com.vn","url":"https://bongda.com.vn/hoa-slna-the-cong-viettel-noi-dai-chuoi-11-tran-khong-thang-d855766.html"},
-"Thanh Hóa|HAGL":{"h":["Thanh Diệp","Đức Mạnh","Ngọc Hà","Đình Huyên","Tuấn Cảnh","Abdurakhmanov","Lovric","Thongkhamsavath","Văn Tùng","Saliou Guindo","Matheus Martins","Xuân Hưng","Thanh Nam","Văn Hoàn"],"a":["Trung Kiên","Châu Phi","Bassilio Cesar","Robson Alves","Anh Tài","Thanh Sơn","Thanh Nhân","Vĩnh Nguyên","Jacintho Lucas","Gia Bảo","Luann Augusto","Phước Bảo","Môi Sê","Thanh Long","Đình Lâm","Minh Tâm"],"src":"Bongda24h","url":"https://bongda24h.vn/video/ket-qua-thanh-hoa-vs-hagl-hom-nay-189-465234.html"},
-"Đồng Nai|Hà Nội":{"h":["Văn Phong","Jovic","Hữu Tuấn","Tiến Dụng","Hải Quân","Vulic","Xuân Trường","Tự Nhân","Văn Đức","Ivan","Quốc Lộc"],"a":["Văn Chuẩn","Công Nhật","Adriel","Anh Tiệp","Kevin Felida","Hai Long","Yuval Sade","Hùng Dũng","Văn Quyết","Faurand Tournaire","Andrew Jung"],"src":"Bóng Đá Plus, Bongda24h","url":"https://bongdaplus.vn/v-league/ket-qua-dong-nai-vs-ha-noi-ha-noi-vuon-len-giua-bxh-5296872611.html"},
-"Thép Xanh Nam Định|Hải Phòng":{"h":["Trần Nguyên Mạnh","Đặng Văn Tới","Ezequiel Da Silva","Caio Cesar","Trần Văn Kiên","Tyler Crawford","Trần Mạnh Quỳnh","Trần Ngọc Sơn","Romulo","Phạm Tuấn Hải","Felix Eboa Eboa"],"a":["Văn Toản","Tuấn Phong","Makaric","Camilo Minh","Minh Dĩ","Anh Tuấn","Thái Bảo","Vũ Tín","Hữu Sơn","Orozco","Mpande"],"src":"24h, Công Luận","url":"https://www.24h.com.vn/bong-da/video-bong-da-nam-dinh-hai-phong-buoc-ngoat-the-do-v-league-c48a1813026.html"},
-"SHB Đà Nẵng|Ninh Bình":{"h":["Sỹ Huy","Quế Ngọc Hải","Matias Fracchia","Hồng Phúc","Việt Hoàng","Sỹ Hoàng","Yvo Calleros","Joel Lopez Pissano","Bryan Ly","Kalvin Luong","Saponjic"],"a":["Văn Lâm","Thái Bình","Bảo Toàn","Romeu Martins","Tiến Anh","Lucas Turci","Đức Chiến","Hoàng Đức","Lê Phát","Gia Hưng","Quốc Việt"],"src":"24h","url":"https://www.24h.com.vn/bong-da/video-bong-da-da-nang-ninh-binh-dang-cap-hoang-duc-v-league-c48a1813209.html"},
-"Hồng Lĩnh Hà Tĩnh|CA TP.HCM":{"h":["Thanh Tùng","Văn Lương","Viết Triều","Helerson","Duy Thường","Trọng Hoàng","Văn Bửu","Văn Đức","Luiz Antonio","Atshimene","Daniel"],"a":["Lê Giang","Nhật Minh","Quang Kiệt","Phi Hoàng","Hoàng Phúc","Quốc Cường","Đức Phú","Yamga Kevin","Narvaez","Tiến Linh","Aldiar"],"src":"Thethao247","url":"https://thethao247.vn/493-sao-nhap-tich-ghi-ban-catphcm-van-thua-dau-truoc-ha-tinh-c1-d446709.html"}
 };
 const M=RAW.trim().split('\n').map((l,i)=>{const [lg,h,a,iso,hs,as]=l.split('|');return{i,lg,h:nm(h),a:nm(a),t:Date.parse(iso+':00Z'),hs:hs===''?null:+hs,as:as===''?null:+as}});
 
@@ -515,7 +489,7 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLow
 const clubBtn=c=>`<button class="club" data-club="${esc(c)}" aria-pressed="${S.fav.has(c)}">${crest(c)}<span>${esc(c)}</span><span class="star">${S.fav.has(c)?'★':'☆'}</span></button>`;
 function drawClubs(){
   const q=norm(S.q.trim());
-  if(!q){clubList.innerHTML='<div style="color:var(--mute);font-size:13px">Gõ tên câu lạc bộ (V.League 1, Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, AFC Champions League Elite, AFC Champions League Two) rồi bấm ngôi sao để theo dõi.</div>';}
+  if(!q){clubList.innerHTML='<div style="color:var(--mute);font-size:13px">Gõ tên câu lạc bộ (Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, AFC Champions League Elite, AFC Champions League Two) rồi bấm ngôi sao để theo dõi.</div>';}
   else{
     const r=[...clubs.keys()].filter(c=>norm(c).includes(q)).sort();
     clubList.innerHTML=r.length?r.map(clubBtn).join(''):'<div style="color:var(--mute);font-size:13px">Không tìm thấy CLB phù hợp.</div>';
@@ -564,7 +538,7 @@ function drawList(){
     if(k!==last){out+=`<div class="day">${fDate.format(m.t)}</div>`;last=k}
     const fav=S.fav.has(m.h)||S.fav.has(m.a);
     const live=isLive(m,now);
-    const mid=m.hs!==null?`${m.hs} - ${m.as}`:live?'<span class="live">● ĐANG ĐÁ</span>':isOver(m,now)?(m.lg==='VL'?'Đã đá':'Chờ kết quả'):'vs';
+    const mid=m.hs!==null?`${m.hs} - ${m.as}`:live?'<span class="live">● ĐANG ĐÁ</span>':isOver(m,now)?'Chờ kết quả':'vs';
     out+=`<div class="match ${fav?'fav-row':''}" data-i="${m.i}" role="button" tabindex="0" aria-label="Xem chi tiết ${esc(m.h)} gặp ${esc(m.a)}"><div class="t">${fTime.format(m.t)}<small>GMT+7</small></div>
       <div class="team h"><span>${esc(m.h)}</span>${crest(m.h)}</div>
       <div class="score ${m.hs===null&&!live?'vs':''}">${mid}</div>
@@ -621,8 +595,8 @@ const CLUB_COLORS={
   "AS Monaco":["#e51b22","#ffffff"],"Angers":["#15171b","#ffffff"],"Auxerre":["#ffffff","#005baa"],"Brest":["#e30613","#ffffff"],"Le Havre":["#79bce7","#0b1f4b"],"Le Mans":["#d71920","#f7d117"],"Lille OSC":["#e01e13","#20325f"],"Lorient":["#f58113","#15171b"],"Nice":["#cc0000","#15171b"],"Olympique Lyon":["#ffffff","#14387f"],"Olympique Marseille":["#ffffff","#2faee0"],"Paris FC":["#0f2a5c","#6cc6ee"],"Paris Saint-Germain":["#004170","#da291c"],"RC Lens":["#ffd100","#e30613"],"Rennes":["#e13327","#15171b"],"Strasbourg":["#009fe3","#ffffff"],"Toulouse":["#5b2b82","#ffffff"],"Troyes":["#0055a4","#ffffff"],
   // Champions League (đội ngoài các giải trên)
   "AEK Athens":["#ffd100","#15171b"],"Bodø/Glimt":["#ffe500","#15171b"],"Club Brugge":["#0057b8","#15171b"],"FC Porto":["#00428c","#ffffff"],"Fenerbahçe":["#ffed00","#002d72"],"Feyenoord":["#e2001a","#ffffff"],"Galatasaray":["#a90432","#fdb912"],"LASK Linz":["#15171b","#ffffff"],"PSV":["#e2001a","#ffffff"],"Sabah":["#1d4f91","#ffffff"],"Shakhtar Donetsk":["#f58220","#15171b"],"Slavia Prague":["#d7141a","#ffffff"],"Slovan Bratislava":["#6cb4e4","#ffffff"],"Sporting CP":["#008057","#ffffff"],"Viking":["#002d62","#ffffff"],
-  // V.League 1 (chỉ Hà Nội, SLNA, Thanh Hóa đã đối chiếu báo; các đội còn lại và Sabah là màu tạm chọn, nên kiểm tra lại)
-  "Hà Nội":["#5b2d90","#ffd200"],"Sông Lam Nghệ An":["#ffd200","#1d4f91"],"Thanh Hóa":["#ffd200","#c8102e"],"Bắc Ninh":["#1d4f91","#ffffff"],"CA TP.HCM":["#c8102e","#ffd200"],"Công an Hà Nội":["#c8102e","#ffd200"],"HAGL":["#ffffff","#00843d"],"Hải Phòng":["#d71920","#ffffff"],"Hồng Lĩnh Hà Tĩnh":["#c8102e","#ffffff"],"Ninh Bình":["#c9a227","#15171b"],"SHB Đà Nẵng":["#f58220","#ffffff"],"Thép Xanh Nam Định":["#ffffff","#1d4f91"],"Thể Công Viettel":["#c8102e","#ffffff"],"Đồng Nai":["#00843d","#ffffff"],
+  // CLB Việt Nam đá AFC (màu tạm chọn, nên kiểm tra lại)
+  "Công an Hà Nội":["#c8102e","#ffd200"],"Thể Công Viettel":["#c8102e","#ffffff"],
   // AFC Champions League Elite (màu tạm chọn, nên kiểm tra lại)
   "Neftchi":["#ffd200","#15171b"],"Al Hilal":["#0050a0","#ffffff"],"Al Ain":["#5b2b82","#ffffff"],"Esteghlal":["#0057b8","#ffffff"],"Tractor":["#c8102e","#ffffff"],"Al Wasl":["#ffd200","#15171b"],"Al Shamal":["#1d4f91","#ffffff"],"Al Ahli":["#00843d","#ffffff"],"Al Ittihad":["#ffd200","#15171b"],"Pakhtakor":["#ffd200","#0057b8"],"Al Quwa Al Jawiya":["#0057b8","#ffffff"],"Al Gharafa":["#ffd200","#0057b8"],"Newcastle Jets":["#1d2f5c","#ffd200"],"Kashiwa Reysol":["#ffd200","#15171b"],"Daejeon Hana Citizen":["#6b1e3c","#00843d"],"Beijing Guoan":["#00843d","#ffffff"],"Kyoto Sanga":["#5b2b82","#ffffff"],"Pohang Steelers":["#c8102e","#15171b"],"Vissel Kobe":["#8e1f2f","#ffffff"],"Shanghai Port":["#c8102e","#ffffff"],"Buriram United":["#0a2a66","#ffffff"],"Ratchaburi":["#f58220","#15171b"],"Johor Darul Ta'zim":["#c8102e","#1c2c5b"],"Shabab Al Ahli":["#c8102e","#ffffff"],"Al Qadsiah":["#c8102e","#ffd200"],"Al Nassr":["#ffd200","#0050a0"],"Al Sadd":["#ffffff","#15171b"],"Kashima Antlers":["#b50e30","#1c2c5b"],"Jeonbuk Hyundai Motors":["#00843d","#ffffff"],"Gamba Osaka":["#0057b8","#15171b"],"Port FC":["#f58220","#1c2c5b"],
   // AFC Champions League Two, đối thủ của Thể Công Viettel (màu tạm chọn, nên kiểm tra lại)
@@ -716,7 +690,7 @@ function openMatch(i){
   const m=M[i],now=Date.now(),L=LINEUPS[m.h+'|'+m.a];
   const done=m.hs!==null,live=isLive(m,now),waiting=!done&&isOver(m,now);
   const mid=done?`${m.hs} - ${m.as}`:(live?'● ĐANG ĐÁ':'vs');
-  const sub=done?'Đã kết thúc':live?'Đang diễn ra':waiting?(m.lg==='VL'?'Đã đá':'Chờ cập nhật kết quả'):countdown(m.t,now);
+  const sub=done?'Đã kết thúc':live?'Đang diễn ra':waiting?'Chờ cập nhật kết quả':countdown(m.t,now);
   let body='';
   if(L){
     const H=teamCol(m.h,L.h),A=teamCol(m.a,L.a);
@@ -729,7 +703,7 @@ function openMatch(i){
       :`<p class="note">Dữ liệu chốt ngày ${UPDATED}. TM: thủ môn · HV: hậu vệ · TV: tiền vệ · TĐ: tiền đạo.</p>`;
   }else{
     const pub=m.t-60*60000;
-    body=m.lg==='VL'?'<div class="pend">V.League 1 chỉ cập nhật lịch thi đấu, không có tỷ số, đội hình và thông số.</div>':done||live||waiting
+    body=done||live||waiting
       ?`<div class="pend"><b>Chưa có dữ liệu đội hình cho trận này.</b><br>Trang sẽ tự bổ sung nếu nguồn dữ liệu có đội hình.</div>`
       :`<div class="pend"><b>Đội hình chưa được công bố.</b><br>Thông thường các CLB công bố đội hình ra sân khoảng 60 phút trước giờ bóng lăn, tức khoảng <b>${fTime.format(pub)} ngày ${fDate.format(pub).replace(/^[^,]+,\s*/,'')}</b> (GMT+7).<br>Trang sẽ tự hiển thị khi nguồn dữ liệu có đội hình, có thể trễ vài chục phút.</div>`;
   }
@@ -756,7 +730,7 @@ function tick(){
 setInterval(tick,1000);
 // Mỗi phút: tự chuyển trận đã bắt đầu / kết thúc sang đúng mục và tính lại "trận tiếp theo"
 setInterval(()=>{drawNext();drawList()},60000);
-stamp.textContent=`Lịch & kết quả 6 giải châu Âu được cập nhật tự động; V.League và AFC Champions League Elite được nhập tay (AFC Elite chốt ngày 28/11/2026, từ lượt 5); AFC Champions League Two chỉ gồm các trận của Thể Công Viettel (lịch nhập tay, tỷ số tự lấy sau trận). Giờ đếm ngược, ngày/giờ trận và phân loại "sắp diễn ra / kết quả" luôn tự tính theo giờ thực tại Việt Nam.`;
+stamp.textContent=`Lịch & kết quả 6 giải châu Âu được cập nhật tự động; AFC Champions League Elite được nhập tay (AFC Elite chốt ngày 28/11/2026, từ lượt 5); AFC Champions League Two chỉ gồm các trận của Thể Công Viettel (lịch nhập tay, tỷ số tự lấy sau trận). Giờ đếm ngược, ngày/giờ trận và phân loại "sắp diễn ra / kết quả" luôn tự tính theo giờ thực tại Việt Nam.`;
 document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===S.tab));
 drawAll();tick();
 // ---- Tỷ số tự động (results.json do GitHub Actions tạo)

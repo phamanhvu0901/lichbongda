@@ -1,4 +1,4 @@
-// Kiểm tra các trận đã xong trong khoảng 27 giờ qua (trừ V.League) và viết báo cáo vào report.md
+// Kiểm tra các trận đã xong trong khoảng 27 giờ qua và viết báo cáo vào report.md
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const DOCS = path.resolve('docs');
@@ -20,7 +20,7 @@ server.listen(0, async () => {
     await page.evaluate(() => loadResults().then(loadLineups));
     const rows = await page.evaluate(hours => {
       const now = Date.now();
-      return M.filter(m => m.lg !== 'VL' && now - m.t >= 150 * 60000 && now - m.t <= hours * 36e5)
+      return M.filter(m => now - m.t >= 150 * 60000 && now - m.t <= hours * 36e5)
         .sort((a, b) => a.t - b.t)
         .map(m => {
           const L = LINEUPS[m.h + '|' + m.a];
@@ -54,7 +54,7 @@ server.listen(0, async () => {
     }
     const date = new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
     let title, body;
-    if (!rows.length) { title = `${date}: không có trận nào kết thúc`; body = 'Không có trận nào (trừ V.League) kết thúc trong khoảng 27 giờ qua.'; }
+    if (!rows.length) { title = `${date}: không có trận nào kết thúc`; body = 'Không có trận nào kết thúc trong khoảng 27 giờ qua.'; }
     else if (!bad.length) { title = `${date}: tất cả các trận đã cập nhật`; body = `✅ Tất cả ${rows.length} trận đã cập nhật đủ tỷ số, đội hình, thông số.`; }
     else { title = `${date}: ${bad.length} trận chưa cập nhật đủ`; body = `⚠️ ${bad.length}/${rows.length} trận chưa cập nhật đủ:\n\n${bad.join('\n')}`; }
     fs.writeFileSync('title.txt', title);

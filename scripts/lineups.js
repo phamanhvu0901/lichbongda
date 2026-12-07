@@ -81,7 +81,7 @@ const pickMatch = (list, home, away) => {
 
 const read = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
 
-// Trận châu Âu lấy từ results.json; AFC Elite và AFC Two đọc từ lịch nhập tay trong trang. V.League chỉ có lịch, không lấy đội hình/thống kê
+// Trận châu Âu lấy từ results.json; AFC Elite và AFC Two đọc từ lịch nhập tay trong trang.
 function fixtures() {
   const list = read('docs/results.json', []).map(m => ({ lg: m.lg, utc: m.utc, home: m.home, away: m.away }));
   for (const line of fs.readFileSync('docs/index.html', 'utf8').split(/\r?\n/)) {
@@ -173,12 +173,13 @@ function toStats(body, m) {
   if (store.quota?.date !== today) store.quota = { date: today, used: 0 };
   // Sau khi thêm tên đội: cho thử lại (một lần duy nhất) các trận trước đó không khớp
   if (store.aliasVersion !== 2) {
-    for (const [k, v] of Object.entries(store.tries)) if (!k.startsWith('VL|') && !v.id) delete store.tries[k];
+    for (const [k, v] of Object.entries(store.tries)) if (!v.id) delete store.tries[k];
     store.aliasVersion = 2;
   }
 
-  // V.League không còn lấy đội hình: bỏ các lần thử cũ còn lưu
+  // Đã bỏ V.League: xóa đội hình và lần thử cũ còn lưu của giải này
   for (const k of Object.keys(store.tries)) if (k.startsWith('VL|')) delete store.tries[k];
+  for (const [k, v] of Object.entries(store.matches)) if (v.lg === 'VL') delete store.matches[k];
   let used = 0, changed = JSON.stringify(store.matches) !== before || JSON.stringify(store.tries) !== beforeTries;
   const canCall = (m, n = 1) => used + n <= RUN_MAX
     && store.quota.used + n <= (now - m.t <= FRESH_MS ? DAILY_MAX : BACKFILL_MAX);
