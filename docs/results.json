@@ -5458,5 +5458,50 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 558460,
+  "lg": "SA",
+  "utc": "2027-01-07T17:30:00Z",
+  "home": [
+   "US Sassuolo Calcio",
+   "Sassuolo"
+  ],
+  "away": [
+   "Udinese Calcio",
+   "Udinese"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558463,
+  "lg": "SA",
+  "utc": "2027-01-07T19:45:00Z",
+  "home": [
+   "SSC Napoli",
+   "Napoli"
+  ],
+  "away": [
+   "Cagliari Calcio",
+   "Cagliari"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560734,
+  "lg": "EPL",
+  "utc": "2027-01-07T20:00:00Z",
+  "home": [
+   "Manchester United FC",
+   "Man United"
+  ],
+  "away": [
+   "Newcastle United FC",
+   "Newcastle"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
