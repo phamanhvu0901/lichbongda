@@ -11,12 +11,11 @@ const LEAGUES = {
   BL: { leagueName: 'Bundesliga', countryName: 'Germany' },
   L1: { leagueName: 'Ligue 1', countryName: 'France' },
   UCL: { leagueName: 'UEFA Champions League' },
-  VL: { leagueName: 'V.League 1', countryName: 'Vietnam' },
   ACLE: { leagueName: 'AFC Champions League' }, // AFC Champions League Elite
   ACL2: { leagueName: 'AFC Cup' },              // AFC Champions League Two (Highlightly vẫn gọi là AFC Cup)
 };
 // Giải chưa chắc tên đúng: khi trả về 0 trận sẽ dò theo từ khóa này
-const PROBE = { ACLE: 'AFC', ACL2: 'AFC', VL: 'V.League' };
+const PROBE = { ACLE: 'AFC', ACL2: 'AFC' };
 // Tên đội khác nhau giữa trang và Highlightly. Thêm vào đây khi log báo "Chưa khớp"
 const ALIAS = {
   'FC Bayern München': ['Bayern Munich'],
@@ -24,12 +23,8 @@ const ALIAS = {
   'Neftchi': ['Neftchi Fargona', 'Neftchi Fergana'],
   'Công an Hà Nội': ['Cong An Ha Noi', 'Hanoi Police', 'Công An Nhân Dân'],
   'Shanghai Port': ['Shanghai SIPG'],
-  'Đồng Nai': ['Bình Phước'],
-  'CA TP.HCM': ['Ho Chi Minh City'],
-  'HAGL': ['Hoang Anh Gia Lai'],
   'Kashima Antlers': ['Kashima'],
   'Thể Công Viettel': ['Viettel', 'The Cong Viettel', 'The Cong-Viettel'],
-  'Ninh Bình': ['Phú Dong', 'Phu Dong Ninh Binh'],
   'Brighton Hove': ['Brighton'],
   'Olympique Lyon': ['Lyon'],
   'Stade Rennais': ['Rennes'],
@@ -86,11 +81,11 @@ const pickMatch = (list, home, away) => {
 
 const read = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
 
-// Trận châu Âu lấy từ results.json; V.League, AFC Elite và AFC Two đọc từ lịch nhập tay trong trang
+// Trận châu Âu lấy từ results.json; AFC Elite và AFC Two đọc từ lịch nhập tay trong trang. V.League chỉ có lịch, không lấy đội hình/thống kê
 function fixtures() {
   const list = read('docs/results.json', []).map(m => ({ lg: m.lg, utc: m.utc, home: m.home, away: m.away }));
   for (const line of fs.readFileSync('docs/index.html', 'utf8').split(/\r?\n/)) {
-    if (!/^(VL|ACLE|ACL2)\|/.test(line)) continue;
+    if (!/^(ACLE|ACL2)\|/.test(line)) continue;
     const [lg, h, a, iso] = line.split('|');
     list.push({ lg, utc: iso + ':00Z', home: [h], away: [a] });
   }
@@ -170,6 +165,7 @@ function toStats(body, m) {
   store.tries ||= {};
   // Sửa tên đã lưu từ các lần chạy trước
   const before = JSON.stringify(store.matches);
+  const beforeTries = JSON.stringify(store.tries);
   for (const { data } of Object.values(store.matches)) {
     for (const side of ['h', 'a']) data[side] = data[side].map(decode);
     for (const side of ['ih', 'ia']) data[side] = Object.fromEntries(Object.entries(data[side] || {}).map(([k, v]) => [decode(k), v]));
@@ -181,7 +177,9 @@ function toStats(body, m) {
     store.aliasVersion = 2;
   }
 
-  let used = 0, changed = JSON.stringify(store.matches) !== before;
+  // V.League không còn lấy đội hình: bỏ các lần thử cũ còn lưu
+  for (const k of Object.keys(store.tries)) if (k.startsWith('VL|')) delete store.tries[k];
+  let used = 0, changed = JSON.stringify(store.matches) !== before || JSON.stringify(store.tries) !== beforeTries;
   const canCall = (m, n = 1) => used + n <= RUN_MAX
     && store.quota.used + n <= (now - m.t <= FRESH_MS ? DAILY_MAX : BACKFILL_MAX);
   const get = async path => {
