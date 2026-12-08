@@ -5593,5 +5593,20 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 565908,
+  "lg": "BL",
+  "utc": "2027-01-08T19:30:00Z",
+  "home": [
+   "Borussia Dortmund",
+   "Dortmund"
+  ],
+  "away": [
+   "1. FSV Mainz 05",
+   "Mainz"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
