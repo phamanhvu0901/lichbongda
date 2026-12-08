@@ -2865,6 +2865,21 @@
   "as": 2
  },
  {
+  "id": -1387135890,
+  "lg": "ACLE",
+  "utc": "2026-12-08T18:15:00.000Z",
+  "home": [
+   "Al Ahli",
+   "Al Ahli"
+  ],
+  "away": [
+   "Shabab Al Ahli",
+   "Shabab Al Ahli"
+  ],
+  "hs": 4,
+  "as": 0
+ },
+ {
   "id": 575415,
   "lg": "UCL",
   "utc": "2026-12-08T20:00:00Z",
