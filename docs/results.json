@@ -5923,5 +5923,110 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 558457,
+  "lg": "SA",
+  "utc": "2027-01-10T11:30:00Z",
+  "home": [
+   "Como 1907",
+   "Como 1907"
+  ],
+  "away": [
+   "SS Lazio",
+   "Lazio"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558449,
+  "lg": "SA",
+  "utc": "2027-01-10T14:00:00Z",
+  "home": [
+   "ACF Fiorentina",
+   "Fiorentina"
+  ],
+  "away": [
+   "US Lecce",
+   "Lecce"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558454,
+  "lg": "SA",
+  "utc": "2027-01-10T14:00:00Z",
+  "home": [
+   "Parma Calcio 1913",
+   "Parma"
+  ],
+  "away": [
+   "Venezia FC",
+   "Venezia FC"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565909,
+  "lg": "BL",
+  "utc": "2027-01-10T14:30:00Z",
+  "home": [
+   "SV Werder Bremen",
+   "Bremen"
+  ],
+  "away": [
+   "1. FC Union Berlin",
+   "Union Berlin"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565903,
+  "lg": "BL",
+  "utc": "2027-01-10T16:30:00Z",
+  "home": [
+   "Hamburger SV",
+   "HSV"
+  ],
+  "away": [
+   "Bayer 04 Leverkusen",
+   "Leverkusen"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558451,
+  "lg": "SA",
+  "utc": "2027-01-10T17:00:00Z",
+  "home": [
+   "Torino FC",
+   "Torino"
+  ],
+  "away": [
+   "Atalanta BC",
+   "Atalanta"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558453,
+  "lg": "SA",
+  "utc": "2027-01-10T19:45:00Z",
+  "home": [
+   "FC Internazionale Milano",
+   "Inter"
+  ],
+  "away": [
+   "Juventus FC",
+   "Juventus"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
