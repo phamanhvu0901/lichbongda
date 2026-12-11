@@ -6028,5 +6028,35 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 558456,
+  "lg": "SA",
+  "utc": "2027-01-11T17:30:00Z",
+  "home": [
+   "Cagliari Calcio",
+   "Cagliari"
+  ],
+  "away": [
+   "US Sassuolo Calcio",
+   "Sassuolo"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558450,
+  "lg": "SA",
+  "utc": "2027-01-11T19:45:00Z",
+  "home": [
+   "Udinese Calcio",
+   "Udinese"
+  ],
+  "away": [
+   "SSC Napoli",
+   "Napoli"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
