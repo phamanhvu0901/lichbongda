@@ -3431,8 +3431,8 @@
    "Bologna FC 1909",
    "Bologna"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 1
  },
  {
   "id": 559595,
@@ -3446,8 +3446,8 @@
    "Racing Club de Lens",
    "RC Lens"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 559597,
@@ -3461,8 +3461,8 @@
    "RC Strasbourg Alsace",
    "Strasbourg"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 0
  },
  {
   "id": 559598,
@@ -3476,8 +3476,8 @@
    "ES Troyes AC",
    "Troyes"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 1
  },
  {
   "id": 559599,
@@ -3491,8 +3491,8 @@
    "Le Mans FC",
    "Le Mans"
   ],
-  "hs": null,
-  "as": null
+  "hs": 2,
+  "as": 0
  },
  {
   "id": 564785,
