@@ -6058,5 +6058,65 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 565914,
+  "lg": "BL",
+  "utc": "2027-01-12T17:30:00Z",
+  "home": [
+   "RB Leipzig",
+   "RB Leipzig"
+  ],
+  "away": [
+   "VfB Stuttgart",
+   "Stuttgart"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565911,
+  "lg": "BL",
+  "utc": "2027-01-12T19:30:00Z",
+  "home": [
+   "1. FSV Mainz 05",
+   "Mainz"
+  ],
+  "away": [
+   "TSG 1899 Hoffenheim",
+   "Hoffenheim"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565917,
+  "lg": "BL",
+  "utc": "2027-01-12T19:30:00Z",
+  "home": [
+   "FC Augsburg",
+   "Augsburg"
+  ],
+  "away": [
+   "Borussia Mönchengladbach",
+   "M'gladbach"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565919,
+  "lg": "BL",
+  "utc": "2027-01-12T19:30:00Z",
+  "home": [
+   "1. FC Köln",
+   "1. FC Köln"
+  ],
+  "away": [
+   "Borussia Dortmund",
+   "Dortmund"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
