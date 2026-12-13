@@ -6118,5 +6118,65 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 565918,
+  "lg": "BL",
+  "utc": "2027-01-13T17:30:00Z",
+  "home": [
+   "SV 07 Elversberg",
+   "Elversberg"
+  ],
+  "away": [
+   "Eintracht Frankfurt",
+   "Frankfurt"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565912,
+  "lg": "BL",
+  "utc": "2027-01-13T19:30:00Z",
+  "home": [
+   "SC Freiburg",
+   "Freiburg"
+  ],
+  "away": [
+   "Hamburger SV",
+   "HSV"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565915,
+  "lg": "BL",
+  "utc": "2027-01-13T19:30:00Z",
+  "home": [
+   "1. FC Union Berlin",
+   "Union Berlin"
+  ],
+  "away": [
+   "SC Paderborn 07",
+   "SC Paderborn"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565916,
+  "lg": "BL",
+  "utc": "2027-01-13T19:30:00Z",
+  "home": [
+   "FC Bayern München",
+   "Bayern"
+  ],
+  "away": [
+   "Bayer 04 Leverkusen",
+   "Leverkusen"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
