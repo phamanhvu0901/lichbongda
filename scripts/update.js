@@ -88,13 +88,16 @@ const NATIONAL = [
   { lg: 'DTVN', teamId: 1313026, name: 'Việt Nam' },
   { lg: 'U23VN', teamId: 9331148, name: 'U23 Việt Nam' },
 ];
+const NATIONAL_STATE = 'docs/national-state.json'; // lần hỏi gần nhất của từng đội; workflow lưu cùng results.json
 const KEEP_DAYS = 30; // chỉ giữ trận trong 30 ngày qua trở đi, để trang không đầy lịch sử cũ
 
+// Tên giữ chỗ của vòng đấu chưa xác định đội (TBD, Winner Group A...), hoặc tên chỉ một ký tự
+const PLACEHOLDER = /^.$|^(TBD|TBA|Winner|Loser|Runner|Qualifier|Group|To be)\b/i;
 // Đổi một trận của Highlightly thành bản ghi trong results.json; trận hoãn/hủy/thiếu đội/quá cũ thì bỏ (undefined)
 function toRecord(m, cfg, now = Date.now()) {
   const state = m.state?.description || '';
   if (/^(Postponed|Cancelled|Canceled|Abandoned|Suspended)/.test(state)) return undefined;
-  if (!m.homeTeam?.name || !m.awayTeam?.name) return undefined;
+  if (![m.homeTeam, m.awayTeam].every(x => x?.name && !PLACEHOLDER.test(x.name.trim()))) return undefined; // chưa xác định đối thủ
   const t = Date.parse(m.date);
   if (!(t >= now - KEEP_DAYS * 864e5)) return undefined;
   const name = x => String(x.id) === String(cfg.teamId) ? cfg.name : x.name;
@@ -107,32 +110,45 @@ function toRecord(m, cfg, now = Date.now()) {
   };
 }
 
-// Giữ hạn mức 100 lượt/ngày của Highlightly cho AFC: làm mới đầy đủ (4 yêu cầu) mỗi 6 giờ;
-// ngoài ra cứ 2 giờ hỏi lại riêng đội có trận đã xong (>=115 phút, trong 24 giờ) mà chưa có tỷ số
-function nationalToFetch(now, all) {
-  const d = new Date(now), codes = NATIONAL.map(c => c.lg);
-  if (d.getUTCMinutes() >= 30) return [];
-  if (d.getUTCHours() % 6 === 0) return codes;
-  if (d.getUTCHours() % 2 !== 0) return [];
+// Giữ hạn mức 100 lượt/ngày của Highlightly cho AFC. Mỗi đội được hỏi lại sau 6 giờ (4 yêu cầu/ngày/đội x 2),
+// hoặc sau 2 giờ khi có trận đã xong (>=115 phút, trong 24 giờ) mà chưa có tỷ số. state[lg] = lần hỏi gần nhất (ISO).
+// Tính theo state chứ không theo phút của cron, vì cron của GitHub hay chạy trễ. Bớt 5 phút để lượt đến sớm vài giây vẫn tính.
+const REFRESH_MS = (6 * 60 - 5) * 60000, PENDING_MS = (2 * 60 - 5) * 60000;
+function nationalToFetch(now, all, state = {}) {
   const waiting = new Set();
   for (const r of all.values()) {
     const t = Date.parse(r.utc);
-    if (codes.includes(r.lg) && r.hs == null && now >= t + 115 * 60000 && now - t < 864e5) waiting.add(r.lg);
+    if (r.hs == null && now >= t + 115 * 60000 && now - t < 864e5) waiting.add(r.lg);
   }
-  return codes.filter(lg => waiting.has(lg));
+  return NATIONAL.filter(c => {
+    const age = now - (state[c.lg] ? Date.parse(state[c.lg]) : 0);
+    return age >= REFRESH_MS || (waiting.has(c.lg) && age >= PENDING_MS);
+  }).map(c => c.lg);
+}
+
+// Hỏi các đội đến hạn rồi ghi thời điểm hỏi vào state, kể cả khi lỗi (hết lượt thì không hỏi dồn); lỗi chỉ ghi log
+async function refreshNational(all, state, now = Date.now()) {
+  const due = nationalToFetch(now, all, state);
+  for (const cfg of NATIONAL.filter(c => due.includes(c.lg))) {
+    try { await addNational(all, cfg); } catch (e) { console.warn(`${cfg.lg}:`, e.message); }
+    state[cfg.lg] = new Date(now).toISOString();
+  }
+  return due.length > 0;
 }
 
 async function addNational(all, cfg) {
   const key = process.env.HIGHLIGHTLY_API_KEY;
   if (!key) { console.log(`${cfg.lg}: chưa có HIGHLIGHTLY_API_KEY, bỏ qua`); return; }
-  const fresh = [];
+  const sides = [];
   for (const param of ['homeTeamId', 'awayTeamId']) {
     const url = 'https://soccer.highlightly.net/matches?' + new URLSearchParams({ [param]: cfg.teamId });
     const res = await fetch(url, { headers: { 'x-rapidapi-key': key } });
     if (!res.ok) throw new Error(`Highlightly lỗi ${res.status}`); // chưa sửa gì: giữ nguyên các trận cũ
-    fresh.push(...((await res.json()).data || []));
+    sides.push((await res.json()).data || []);
   }
-  if (!fresh.length) { console.log(`${cfg.lg}: Highlightly trả về 0 trận, giữ nguyên lịch cũ`); return; }
+  // Danh sách đầy đủ của một đội luôn có cả trận sân nhà lẫn sân khách: một phía rỗng nhiều khả năng là lỗi, đừng xóa lịch cũ
+  if (sides.some(list => !list.length)) { console.log(`${cfg.lg}: Highlightly trả về 0 trận ở một phía (nhà/khách), giữ nguyên lịch cũ`); return; }
+  const fresh = sides.flat();
   // Lịch chưa đá lấy mới hoàn toàn; kết quả đã có thì giữ
   for (const [id, r] of all) if (r.lg === cfg.lg && r.hs == null) all.delete(id);
   let n = 0;
@@ -182,10 +198,9 @@ async function main() {
   for (const cfg of AFC) {
     try { await addAfc(all, cfg); } catch (e) { console.warn(`${cfg.lg}:`, e.message); }
   }
-  const due = nationalToFetch(Date.now(), all);
-  for (const cfg of NATIONAL.filter(c => due.includes(c.lg))) {
-    try { await addNational(all, cfg); } catch (e) { console.warn(`${cfg.lg}:`, e.message); }
-  }
+  let natState = {};
+  try { natState = JSON.parse(fs.readFileSync(NATIONAL_STATE, 'utf8')); } catch {}
+  if (await refreshNational(all, natState)) fs.writeFileSync(NATIONAL_STATE, JSON.stringify(natState, null, 1) + '\n');
 
   const out = [...all.values()].sort((a, b) => a.utc.localeCompare(b.utc) || a.id - b.id);
   fs.mkdirSync('docs', { recursive: true });
@@ -194,4 +209,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
-module.exports = { toRecord, nationalToFetch, addNational, NATIONAL };
+module.exports = { toRecord, nationalToFetch, addNational, refreshNational, NATIONAL };

@@ -1,6 +1,6 @@
 // Kiểm tra phần lấy trận đội tuyển: chạy bằng `node scripts/test-national.js`
 const assert = require('assert');
-const { toRecord, nationalToFetch, addNational } = require('./update.js');
+const { toRecord, nationalToFetch, addNational, refreshNational } = require('./update.js');
 
 const DT = { lg: 'DTVN', teamId: 1313026, name: 'Việt Nam', apiName: 'Vietnam' };
 const U23 = { lg: 'U23VN', teamId: 9331148, name: 'U23 Việt Nam', apiName: 'Vietnam U23' };
@@ -37,6 +37,13 @@ for (const description of ['Postponed', 'Cancelled', 'Abandoned']) {
   assert.strictEqual(toRecord(mk({ state: { description } }), DT, NOW), undefined, description);
 }
 assert.strictEqual(toRecord(mk({ awayTeam: side(1, '') }), DT, NOW), undefined);
+// 4b. Đối thủ chưa xác định (tên giữ chỗ): bỏ qua; tên thật gần giống vẫn nhận
+for (const name of ['TBD', 'TBA', 'Winner Group A', 'Loser Match 3', 'Qualifier 2', 'Group B runner-up', 'To be confirmed', 'X']) {
+  assert.strictEqual(toRecord(mk({ awayTeam: side(1, name) }), DT, NOW), undefined, name);
+}
+for (const name of ['Tonga', 'Tbilisi Dinamo', 'Laos']) {
+  assert.ok(toRecord(mk({ awayTeam: side(1, name) }), DT, NOW), name);
+}
 // 5. Trận cũ hơn 30 ngày: bỏ qua
 assert.strictEqual(toRecord(mk({ date: '2026-09-01T12:00:00.000Z' }), DT, NOW), undefined);
 // 6. Sút luân lưu: vẫn là trận đã xong
@@ -45,28 +52,29 @@ assert.strictEqual(toRecord(mk({ date: '2026-09-01T12:00:00.000Z' }), DT, NOW), 
   assert.deepStrictEqual([r.hs, r.as], [2, 2]);
 }
 
-// 7. Khi nào hỏi Highlightly (cron chạy ở phút :07 và :37). Trả về danh sách mã giải cần hỏi
+// 7. Khi nào hỏi Highlightly: theo thời điểm hỏi gần nhất của từng đội (state), không phụ thuộc phút chạy của cron
 const at = iso => Date.parse(iso);
 const rec = (lg, utc) => [lg + utc, { id: lg + utc, lg, utc, hs: null, as: null }];
 const none = new Map();
-// 7a. Làm mới đầy đủ mỗi 6 giờ: giờ UTC chia hết cho 6 và phút < 30
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T06:07:00Z'), none), ['DTVN', 'U23VN']);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T06:37:00Z'), none), []);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T07:07:00Z'), none), []);
-// 7b. Có trận đã xong ≥115 phút mà chưa có tỷ số: hỏi lại mỗi 2 giờ, chỉ đội đó
-const pending = new Map([rec('DTVN', '2026-12-07T01:00:00.000Z')]);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T08:07:00Z'), pending), ['DTVN']);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T07:07:00Z'), pending), [], 'giờ lẻ không hỏi');
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T08:37:00Z'), pending), [], 'phút >= 30 không hỏi');
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T06:07:00Z'), pending), ['DTVN', 'U23VN'], 'lượt làm mới đầy đủ lấy cả hai');
-// 7c. Không hỏi khi: trận chưa đá đủ 115 phút, trận quá 24 giờ, hoặc giải khác
-const early = new Map([rec('DTVN', '2026-12-07T07:30:00.000Z')]);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T08:07:00Z'), early), []);
-const old = new Map([rec('DTVN', '2026-12-05T01:00:00.000Z')]);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T08:07:00Z'), old), []);
-const other = new Map([rec('EPL', '2026-12-07T01:00:00.000Z')]);
-assert.deepStrictEqual(nationalToFetch(at('2026-12-07T08:07:00Z'), other), []);
-
+const NOWC = at('2026-12-07T08:50:00Z'); // cron trễ tới phút :50 vẫn phải chạy đúng
+const ago = (min) => new Date(NOWC - min * 60000).toISOString();
+// 7a. Lần chạy đầu (chưa có state): hỏi cả hai đội ngay, giờ nào cũng được
+assert.deepStrictEqual(nationalToFetch(NOWC, none, {}), ['DTVN', 'U23VN']);
+// 7b. Làm mới đầy đủ mỗi 6 giờ (bớt 5 phút cho lượt cron đến sớm)
+assert.deepStrictEqual(nationalToFetch(NOWC, none, { DTVN: ago(60), U23VN: ago(60) }), []);
+assert.deepStrictEqual(nationalToFetch(NOWC, none, { DTVN: ago(360), U23VN: ago(60) }), ['DTVN']);
+assert.deepStrictEqual(nationalToFetch(NOWC, none, { DTVN: ago(356), U23VN: ago(350) }), ['DTVN']);
+// 7c. Có trận đã xong >=115 phút (trong 24 giờ) mà chưa có tỷ số: hỏi lại sau 2 giờ, chỉ đội đó
+const pending = new Map([rec('DTVN', new Date(NOWC - 4 * 36e5).toISOString())]);
+assert.deepStrictEqual(nationalToFetch(NOWC, pending, { DTVN: ago(130), U23VN: ago(130) }), ['DTVN']);
+assert.deepStrictEqual(nationalToFetch(NOWC, pending, { DTVN: ago(60), U23VN: ago(60) }), []);
+// 7d. Không tính là đang chờ: chưa đá đủ 115 phút, quá 24 giờ, hoặc giải khác
+const early = new Map([rec('DTVN', new Date(NOWC - 30 * 60000).toISOString())]);
+assert.deepStrictEqual(nationalToFetch(NOWC, early, { DTVN: ago(180), U23VN: ago(180) }), []);
+const old = new Map([rec('DTVN', new Date(NOWC - 30 * 36e5).toISOString())]);
+assert.deepStrictEqual(nationalToFetch(NOWC, old, { DTVN: ago(180), U23VN: ago(180) }), []);
+const other = new Map([rec('EPL', new Date(NOWC - 4 * 36e5).toISOString())]);
+assert.deepStrictEqual(nationalToFetch(NOWC, other, { DTVN: ago(180), U23VN: ago(180) }), []);
 
 // 8. addNational với fetch giả (chạy bất đồng bộ, in OK ở cuối)
 const respond = (status, data) => async () => ({ ok: status === 200, status, json: async () => ({ data }) });
@@ -119,6 +127,29 @@ process.env.HIGHLIGHTLY_API_KEY = 'test';
     await withFetch(respond(200, [mk({ id: 9, date: soon, state: { description: 'Not started' } })]), () => addNational(all, DT));
     assert.deepStrictEqual(all.get(-2), u23);
     assert.strictEqual(all.get(-9).lg, 'DTVN');
+  }
+  // 8f. Một phía (nhà hoặc khách) trả rỗng dù phía kia có dữ liệu: nhiều khả năng lỗi, giữ nguyên lịch cũ
+  {
+    const all = new Map([[fixture.id, fixture], [saved.id, saved]]);
+    const before = snapshot(all);
+    let calls = 0;
+    await withFetch(async () => (++calls === 1 ? respond(200, [mk({ id: 5, date: soon })])() : respond(200, [])()),
+      () => addNational(all, DT));
+    assert.strictEqual(snapshot(all), before);
+  }
+  // 8g. refreshNational ghi thời điểm hỏi vào state, kể cả khi lỗi 429 (không hỏi dồn khi hết lượt); không hỏi đội chưa đến hạn
+  {
+    const all = new Map([[fixture.id, fixture]]);
+    const before = snapshot(all);
+    const state = {};
+    let calls = 0;
+    await withFetch(async () => { calls++; return respond(429, [])(); }, () => refreshNational(all, state, NOWC));
+    assert.strictEqual(calls, 2, 'lần đầu: đội tuyển hỏi 1 yêu cầu rồi gặp lỗi, U23 cũng 1 yêu cầu');
+    assert.deepStrictEqual(Object.keys(state).sort(), ['DTVN', 'U23VN']);
+    assert.strictEqual(snapshot(all), before);
+    calls = 0;
+    await withFetch(async () => { calls++; return respond(429, [])(); }, () => refreshNational(all, state, NOWC + 30 * 60000));
+    assert.strictEqual(calls, 0, 'nửa giờ sau chưa đến hạn');
   }
   console.log('OK');
 })().catch(e => { console.error(e); process.exit(1); });
