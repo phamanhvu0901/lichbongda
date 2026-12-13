@@ -198,7 +198,7 @@ input[type=search]:focus-visible{outline:2px solid var(--accent);outline-offset:
 <script>
 const TZ='Asia/Ho_Chi_Minh';
 const UPDATED='03/12/2026';
-const LG={EPL:'Ngoại hạng Anh',LL:'La Liga',SA:'Serie A',BL:'Bundesliga',L1:'Ligue 1',UCL:'Champions League',ACLE:'AFC Champions League Elite',ACL2:'AFC Champions League Two'};
+const LG={EPL:'Ngoại hạng Anh',LL:'La Liga',SA:'Serie A',BL:'Bundesliga',L1:'Ligue 1',UCL:'Champions League',ACLE:'AFC Champions League Elite',ACL2:'AFC Champions League Two',DTVN:'Đội tuyển Việt Nam',U23VN:'U23 Việt Nam'};
 // Dạng: giải|chủ nhà|khách|giờ UTC|bàn chủ|bàn khách (để trống nếu chưa đá)
 const RAW=`
 EPL|Man City|Fulham|2026-11-21T12:30|1|1
@@ -595,6 +595,8 @@ const CLUB_COLORS={
   "AS Monaco":["#e51b22","#ffffff"],"Angers":["#15171b","#ffffff"],"Auxerre":["#ffffff","#005baa"],"Brest":["#e30613","#ffffff"],"Le Havre":["#79bce7","#0b1f4b"],"Le Mans":["#d71920","#f7d117"],"Lille OSC":["#e01e13","#20325f"],"Lorient":["#f58113","#15171b"],"Nice":["#cc0000","#15171b"],"Olympique Lyon":["#ffffff","#14387f"],"Olympique Marseille":["#ffffff","#2faee0"],"Paris FC":["#0f2a5c","#6cc6ee"],"Paris Saint-Germain":["#004170","#da291c"],"RC Lens":["#ffd100","#e30613"],"Rennes":["#e13327","#15171b"],"Strasbourg":["#009fe3","#ffffff"],"Toulouse":["#5b2b82","#ffffff"],"Troyes":["#0055a4","#ffffff"],
   // Champions League (đội ngoài các giải trên)
   "AEK Athens":["#ffd100","#15171b"],"Bodø/Glimt":["#ffe500","#15171b"],"Club Brugge":["#0057b8","#15171b"],"FC Porto":["#00428c","#ffffff"],"Fenerbahçe":["#ffed00","#002d72"],"Feyenoord":["#e2001a","#ffffff"],"Galatasaray":["#a90432","#fdb912"],"LASK Linz":["#15171b","#ffffff"],"PSV":["#e2001a","#ffffff"],"Sabah":["#1d4f91","#ffffff"],"Shakhtar Donetsk":["#f58220","#15171b"],"Slavia Prague":["#d7141a","#ffffff"],"Slovan Bratislava":["#6cb4e4","#ffffff"],"Sporting CP":["#008057","#ffffff"],"Viking":["#002d62","#ffffff"],
+  // Đội tuyển Việt Nam và U23 (màu tạm chọn, nên kiểm tra lại)
+  "Việt Nam":["#c8102e","#ffd200"],"U23 Việt Nam":["#c8102e","#ffd200"],
   // CLB Việt Nam đá AFC (màu tạm chọn, nên kiểm tra lại)
   "Công an Hà Nội":["#c8102e","#ffd200"],"Thể Công Viettel":["#c8102e","#ffffff"],
   // AFC Champions League Elite (màu tạm chọn, nên kiểm tra lại)
@@ -730,7 +732,7 @@ function tick(){
 setInterval(tick,1000);
 // Mỗi phút: tự chuyển trận đã bắt đầu / kết thúc sang đúng mục và tính lại "trận tiếp theo"
 setInterval(()=>{drawNext();drawList()},60000);
-stamp.textContent=`Lịch & kết quả 6 giải châu Âu được cập nhật tự động; AFC Champions League Elite được nhập tay (AFC Elite chốt ngày 28/11/2026, từ lượt 5); AFC Champions League Two chỉ gồm các trận của Thể Công Viettel (lịch nhập tay, tỷ số tự lấy sau trận). Giờ đếm ngược, ngày/giờ trận và phân loại "sắp diễn ra / kết quả" luôn tự tính theo giờ thực tại Việt Nam.`;
+stamp.textContent=`Lịch & kết quả 6 giải châu Âu được cập nhật tự động; AFC Champions League Elite được nhập tay (AFC Elite chốt ngày 28/11/2026, từ lượt 5); AFC Champions League Two chỉ gồm các trận của Thể Công Viettel (lịch nhập tay, tỷ số tự lấy sau trận). Đội tuyển Việt Nam và U23 Việt Nam (mọi giải) lấy tự động từ Highlightly, làm mới vài giờ một lần. Giờ đếm ngược, ngày/giờ trận và phân loại "sắp diễn ra / kết quả" luôn tự tính theo giờ thực tại Việt Nam.`;
 document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===S.tab));
 drawAll();tick();
 // ---- Tỷ số tự động (results.json do GitHub Actions tạo)
