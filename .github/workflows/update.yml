@@ -30,6 +30,7 @@ jobs:
         run: |
           git add docs/results.json
           if [ -f docs/lineups.json ]; then git add docs/lineups.json; fi
+          if [ -f docs/national-state.json ]; then git add docs/national-state.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
