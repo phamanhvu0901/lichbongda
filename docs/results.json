@@ -1,5 +1,35 @@
 [
  {
+  "id": -1403315953,
+  "lg": "U23VN",
+  "utc": "2026-11-14T12:00:00.000Z",
+  "home": [
+   "U23 Việt Nam",
+   "U23 Việt Nam"
+  ],
+  "away": [
+   "Qatar U23",
+   "Qatar U23"
+  ],
+  "hs": 1,
+  "as": 1
+ },
+ {
+  "id": -1401909250,
+  "lg": "DTVN",
+  "utc": "2026-11-17T12:00:00.000Z",
+  "home": [
+   "Kyrgyzstan",
+   "Kyrgyzstan"
+  ],
+  "away": [
+   "Việt Nam",
+   "Việt Nam"
+  ],
+  "hs": 2,
+  "as": 1
+ },
+ {
   "id": 565859,
   "lg": "BL",
   "utc": "2026-11-20T19:30:00Z",
@@ -5940,6 +5970,21 @@
   "as": null
  },
  {
+  "id": -1315617850,
+  "lg": "DTVN",
+  "utc": "2027-01-10T14:00:00.000Z",
+  "home": [
+   "United Arab Emirates",
+   "United Arab Emirates"
+  ],
+  "away": [
+   "Việt Nam",
+   "Việt Nam"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
   "id": 558449,
   "lg": "SA",
   "utc": "2027-01-10T14:00:00Z",
@@ -6175,6 +6220,36 @@
   "away": [
    "Bayer 04 Leverkusen",
    "Leverkusen"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": -1315627211,
+  "lg": "DTVN",
+  "utc": "2027-01-15T14:00:00.000Z",
+  "home": [
+   "Việt Nam",
+   "Việt Nam"
+  ],
+  "away": [
+   "South Korea",
+   "South Korea"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": -1318547843,
+  "lg": "DTVN",
+  "utc": "2027-01-20T14:00:00.000Z",
+  "home": [
+   "Việt Nam",
+   "Việt Nam"
+  ],
+  "away": [
+   "Yemen",
+   "Yemen"
   ],
   "hs": null,
   "as": null
