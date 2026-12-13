@@ -3791,8 +3791,8 @@
    "AC Milan",
    "Milan"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 1
  },
  {
   "id": 559594,
@@ -3806,8 +3806,8 @@
    "Olympique de Marseille",
    "Marseille"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 2
  },
  {
   "id": 564780,
@@ -3821,8 +3821,8 @@
    "CA Osasuna",
    "Osasuna"
   ],
-  "hs": null,
-  "as": null
+  "hs": 5,
+  "as": 0
  },
  {
   "id": 558497,
