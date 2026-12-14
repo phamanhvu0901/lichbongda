@@ -5970,21 +5970,6 @@
   "as": null
  },
  {
-  "id": -1315617850,
-  "lg": "DTVN",
-  "utc": "2027-01-10T14:00:00.000Z",
-  "home": [
-   "United Arab Emirates",
-   "United Arab Emirates"
-  ],
-  "away": [
-   "Việt Nam",
-   "Việt Nam"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 558449,
   "lg": "SA",
   "utc": "2027-01-10T14:00:00Z",
@@ -6235,36 +6220,6 @@
   "away": [
    "SV Werder Bremen",
    "Bremen"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": -1315627211,
-  "lg": "DTVN",
-  "utc": "2027-01-15T14:00:00.000Z",
-  "home": [
-   "Việt Nam",
-   "Việt Nam"
-  ],
-  "away": [
-   "South Korea",
-   "South Korea"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": -1318547843,
-  "lg": "DTVN",
-  "utc": "2027-01-20T14:00:00.000Z",
-  "home": [
-   "Việt Nam",
-   "Việt Nam"
-  ],
-  "away": [
-   "Yemen",
-   "Yemen"
   ],
   "hs": null,
   "as": null
