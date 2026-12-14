@@ -6225,6 +6225,21 @@
   "as": null
  },
  {
+  "id": 565913,
+  "lg": "BL",
+  "utc": "2027-01-14T19:30:00Z",
+  "home": [
+   "FC Schalke 04",
+   "Schalke"
+  ],
+  "away": [
+   "SV Werder Bremen",
+   "Bremen"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
   "id": -1315627211,
   "lg": "DTVN",
   "utc": "2027-01-15T14:00:00.000Z",
