@@ -6208,5 +6208,35 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 565925,
+  "lg": "BL",
+  "utc": "2027-01-15T19:30:00Z",
+  "home": [
+   "VfB Stuttgart",
+   "Stuttgart"
+  ],
+  "away": [
+   "1. FSV Mainz 05",
+   "Mainz"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559576,
+  "lg": "L1",
+  "utc": "2027-01-15T19:45:00Z",
+  "home": [
+   "Olympique de Marseille",
+   "Marseille"
+  ],
+  "away": [
+   "Lille OSC",
+   "Lille"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
