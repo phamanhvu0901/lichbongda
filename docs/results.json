@@ -6883,5 +6883,35 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 558447,
+  "lg": "SA",
+  "utc": "2027-01-18T19:45:00Z",
+  "home": [
+   "Venezia FC",
+   "Venezia FC"
+  ],
+  "away": [
+   "Frosinone Calcio",
+   "Frosinone"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560745,
+  "lg": "EPL",
+  "utc": "2027-01-18T20:00:00Z",
+  "home": [
+   "Brentford FC",
+   "Brentford"
+  ],
+  "away": [
+   "Brighton & Hove Albion FC",
+   "Brighton Hove"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
