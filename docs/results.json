@@ -7183,5 +7183,50 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 565929,
+  "lg": "BL",
+  "utc": "2027-01-22T19:30:00Z",
+  "home": [
+   "SV Werder Bremen",
+   "Bremen"
+  ],
+  "away": [
+   "SC Freiburg",
+   "Freiburg"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558435,
+  "lg": "SA",
+  "utc": "2027-01-22T19:45:00Z",
+  "home": [
+   "Bologna FC 1909",
+   "Bologna"
+  ],
+  "away": [
+   "Atalanta BC",
+   "Atalanta"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559572,
+  "lg": "L1",
+  "utc": "2027-01-22T19:45:00Z",
+  "home": [
+   "ES Troyes AC",
+   "Troyes"
+  ],
+  "away": [
+   "AS Monaco FC",
+   "Monaco"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
