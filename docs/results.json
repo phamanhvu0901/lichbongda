@@ -5790,6 +5790,21 @@
   "as": null
  },
  {
+  "id": 564817,
+  "lg": "LL",
+  "utc": "2027-01-09T17:30:00Z",
+  "home": [
+   "Valencia CF",
+   "Valencia"
+  ],
+  "away": [
+   "Málaga CF",
+   "Málaga"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
   "id": 565907,
   "lg": "BL",
   "utc": "2027-01-09T17:30:00Z",
@@ -5920,21 +5935,6 @@
   "away": [
    "Real Betis Balompié",
    "Real Betis"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": 564817,
-  "lg": "LL",
-  "utc": "2027-01-10T15:15:00Z",
-  "home": [
-   "Valencia CF",
-   "Valencia"
-  ],
-  "away": [
-   "Málaga CF",
-   "Málaga"
   ],
   "hs": null,
   "as": null
