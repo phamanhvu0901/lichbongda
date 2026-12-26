@@ -4466,8 +4466,8 @@
    "Sunderland AFC",
    "Sunderland"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 2
  },
  {
   "id": 560708,
@@ -4481,8 +4481,8 @@
    "Brighton & Hove Albion FC",
    "Brighton Hove"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 4
  },
  {
   "id": 560709,
@@ -4496,8 +4496,8 @@
    "AFC Bournemouth",
    "Bournemouth"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 0
  },
  {
   "id": 560711,
@@ -4511,8 +4511,8 @@
    "Brentford FC",
    "Brentford"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 0
  },
  {
   "id": 560710,
