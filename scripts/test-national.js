@@ -44,7 +44,8 @@ for (const name of ['TBD', 'TBA', 'Winner Group A', 'Loser Match 3', 'Qualifier 
 for (const name of ['Tonga', 'Tbilisi Dinamo', 'Laos']) {
   assert.ok(toRecord(mk({ awayTeam: side(1, name) }), DT, NOW), name);
 }
-// 5. Trận cũ hơn 30 ngày: bỏ qua
+// 5. Trận đội tuyển giữ trong 60 ngày qua; cũ hơn 60 ngày thì bỏ qua
+assert.ok(toRecord(mk({ date: '2026-10-20T12:00:00.000Z' }), DT, NOW));
 assert.strictEqual(toRecord(mk({ date: '2026-09-01T12:00:00.000Z' }), DT, NOW), undefined);
 // 6. Sút luân lưu: vẫn là trận đã xong
 {

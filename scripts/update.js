@@ -89,7 +89,7 @@ const NATIONAL = [
   { lg: 'U23VN', teamId: 9331148, name: 'U23 Việt Nam' },
 ];
 const NATIONAL_STATE = 'docs/national-state.json'; // lần hỏi gần nhất của từng đội; workflow lưu cùng results.json
-const KEEP_DAYS = 30; // chỉ giữ trận trong 30 ngày qua trở đi, để trang không đầy lịch sử cũ
+const KEEP_DAYS = 60; // chỉ giữ trận đội tuyển (DTVN, U23VN) trong 60 ngày qua trở đi, để trang không đầy lịch sử cũ
 
 // Tên giữ chỗ của vòng đấu chưa xác định đội (TBD, Winner Group A...), hoặc tên chỉ một ký tự
 const PLACEHOLDER = /^.$|^(TBD|TBA|Winner|Loser|Runner|Qualifier|Group|To be)\b/i;
@@ -176,7 +176,7 @@ async function main() {
   let old = [];
   try { old = JSON.parse(fs.readFileSync('docs/results.json', 'utf8')); } catch {}
   // Giữ kết quả cũ; lịch chưa đá được lấy mới hoàn toàn ở mỗi lần chạy
-  // Lịch đội tuyển chỉ có trong results.json nên giữ cả trận chưa đá (trong 30 ngày qua trở đi); các giải khác chỉ giữ trận đã có tỷ số
+  // Lịch đội tuyển chỉ có trong results.json nên giữ cả trận chưa đá (trong 60 ngày qua trở đi); các giải khác chỉ giữ trận đã có tỷ số
   const isNational = m => NATIONAL.some(c => c.lg === m.lg);
   const keep = m => isNational(m) ? Date.parse(m.utc) >= Date.now() - KEEP_DAYS * 864e5 : m.hs != null;
   const all = new Map(old.filter(keep).map(m => [m.id, m]));
