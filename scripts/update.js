@@ -151,14 +151,31 @@ async function addNational(all, cfg) {
   const fresh = sides.flat();
   // Lịch chưa đá lấy mới hoàn toàn; kết quả đã có thì giữ
   for (const [id, r] of all) if (r.lg === cfg.lg && r.hs == null) all.delete(id);
+  const skip = { state: 0, doi: 0, cu: 0, loiNgay: 0 };
+  const dates = [];
   let n = 0;
+  const now = Date.now();
   for (const m of fresh) {
-    const r = toRecord(m, cfg);
-    if (!r) continue;
+    const t = Date.parse(m.date);
+    if (Number.isNaN(t)) skip.loiNgay++; else dates.push({ t, m });
+    const r = toRecord(m, cfg, now);
+    if (!r) {
+      const st = m.state?.description || '';
+      if (/^(Postponed|Cancelled|Canceled|Abandoned|Suspended)/.test(st)) skip.state++;
+      else if (![m.homeTeam, m.awayTeam].every(x => x?.name && !PLACEHOLDER.test(x.name.trim()))) skip.doi++;
+      else if (!(t >= now - KEEP_DAYS * 864e5) && !Number.isNaN(t)) skip.cu++;
+      continue;
+    }
     if (r.hs == null && all.get(r.id)?.hs != null) continue; // API trả lại trạng thái cũ: không xóa tỷ số đã lưu
     all.set(r.id, r); n++;
   }
-  console.log(`${cfg.lg}: ${fresh.length} trận từ Highlightly, giữ ${n}`);
+  console.log(`${cfg.lg}: ${fresh.length} trận từ Highlightly, giữ ${n} (bỏ: cũ=${skip.cu}, lỗiNgày=${skip.loiNgay}, đội=${skip.doi}, trạngThái=${skip.state})`);
+  if (dates.length) {
+    dates.sort((a, b) => a.t - b.t);
+    const fmt = d => `${new Date(d.t).toISOString().slice(0, 10)} ${d.m.homeTeam?.name || '?'}-${d.m.awayTeam?.name || '?'} (${d.m.state?.description || '?'})`;
+    console.log(`  khoảng ngày: ${new Date(dates[0].t).toISOString().slice(0, 10)} .. ${new Date(dates[dates.length - 1].t).toISOString().slice(0, 10)}`);
+    console.log(`  mới nhất: ${dates.slice(-3).reverse().map(fmt).join(' | ')}`);
+  }
 }
 
 async function main() {
