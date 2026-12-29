@@ -8173,5 +8173,35 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 565939,
+  "lg": "BL",
+  "utc": "2027-01-29T19:30:00Z",
+  "home": [
+   "FC Augsburg",
+   "Augsburg"
+  ],
+  "away": [
+   "Eintracht Frankfurt",
+   "Frankfurt"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559564,
+  "lg": "L1",
+  "utc": "2027-01-29T19:45:00Z",
+  "home": [
+   "Stade Brestois 29",
+   "Brest"
+  ],
+  "away": [
+   "RC Strasbourg Alsace",
+   "Strasbourg"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
