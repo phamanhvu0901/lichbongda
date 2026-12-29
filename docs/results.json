@@ -6255,21 +6255,6 @@
   "as": null
  },
  {
-  "id": 564822,
-  "lg": "LL",
-  "utc": "2027-01-15T20:00:00Z",
-  "home": [
-   "Levante UD",
-   "Levante"
-  ],
-  "away": [
-   "RCD Espanyol de Barcelona",
-   "Espanyol"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 560748,
   "lg": "EPL",
   "utc": "2027-01-16T12:30:00Z",
@@ -6280,21 +6265,6 @@
   "away": [
    "Everton FC",
    "Everton"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": 564820,
-  "lg": "LL",
-  "utc": "2027-01-16T13:00:00Z",
-  "home": [
-   "Villarreal CF",
-   "Villarreal"
-  ],
-  "away": [
-   "Deportivo Alavés",
-   "Alavés"
   ],
   "hs": null,
   "as": null
@@ -6465,21 +6435,6 @@
   "as": null
  },
  {
-  "id": 564827,
-  "lg": "LL",
-  "utc": "2027-01-16T15:15:00Z",
-  "home": [
-   "Club Atlético de Madrid",
-   "Atleti"
-  ],
-  "away": [
-   "Real Sociedad de Fútbol",
-   "Real Sociedad"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 559584,
   "lg": "L1",
   "utc": "2027-01-16T16:15:00Z",
@@ -6520,21 +6475,6 @@
   "away": [
    "Manchester United FC",
    "Man United"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": 564826,
-  "lg": "LL",
-  "utc": "2027-01-16T17:30:00Z",
-  "home": [
-   "Real Betis Balompié",
-   "Real Betis"
-  ],
-  "away": [
-   "RC Deportivo La Coruña",
-   "Deportivo"
   ],
   "hs": null,
   "as": null
@@ -6632,7 +6572,7 @@
  {
   "id": 564818,
   "lg": "LL",
-  "utc": "2027-01-16T20:00:00Z",
+  "utc": "2027-01-17T00:00:00Z",
   "home": [
    "Málaga CF",
    "Málaga"
@@ -6640,6 +6580,141 @@
   "away": [
    "Real Madrid CF",
    "Real Madrid"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564819,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "FC Barcelona",
+   "Barça"
+  ],
+  "away": [
+   "Elche CF",
+   "Elche"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564820,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Villarreal CF",
+   "Villarreal"
+  ],
+  "away": [
+   "Deportivo Alavés",
+   "Alavés"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564821,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Real Racing Club de Santander",
+   "Santander"
+  ],
+  "away": [
+   "CA Osasuna",
+   "Osasuna"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564822,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Levante UD",
+   "Levante"
+  ],
+  "away": [
+   "RCD Espanyol de Barcelona",
+   "Espanyol"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564823,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "RC Celta de Vigo",
+   "Celta"
+  ],
+  "away": [
+   "Valencia CF",
+   "Valencia"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564824,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Getafe CF",
+   "Getafe"
+  ],
+  "away": [
+   "Athletic Club",
+   "Athletic"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564825,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Rayo Vallecano de Madrid",
+   "Rayo Vallecano"
+  ],
+  "away": [
+   "Sevilla FC",
+   "Sevilla FC"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564826,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Real Betis Balompié",
+   "Real Betis"
+  ],
+  "away": [
+   "RC Deportivo La Coruña",
+   "Deportivo"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564827,
+  "lg": "LL",
+  "utc": "2027-01-17T00:00:00Z",
+  "home": [
+   "Club Atlético de Madrid",
+   "Atleti"
+  ],
+  "away": [
+   "Real Sociedad de Fútbol",
+   "Real Sociedad"
   ],
   "hs": null,
   "as": null
@@ -6655,21 +6730,6 @@
   "away": [
    "Udinese Calcio",
    "Udinese"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": 564824,
-  "lg": "LL",
-  "utc": "2027-01-17T13:00:00Z",
-  "home": [
-   "Getafe CF",
-   "Getafe"
-  ],
-  "away": [
-   "Athletic Club",
-   "Athletic"
   ],
   "hs": null,
   "as": null
@@ -6735,21 +6795,6 @@
   "as": null
  },
  {
-  "id": 564819,
-  "lg": "LL",
-  "utc": "2027-01-17T15:15:00Z",
-  "home": [
-   "FC Barcelona",
-   "Barça"
-  ],
-  "away": [
-   "Elche CF",
-   "Elche"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 559583,
   "lg": "L1",
   "utc": "2027-01-17T16:15:00Z",
@@ -6810,21 +6855,6 @@
   "as": null
  },
  {
-  "id": 564825,
-  "lg": "LL",
-  "utc": "2027-01-17T17:30:00Z",
-  "home": [
-   "Rayo Vallecano de Madrid",
-   "Rayo Vallecano"
-  ],
-  "away": [
-   "Sevilla FC",
-   "Sevilla FC"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 558441,
   "lg": "SA",
   "utc": "2027-01-17T19:45:00Z",
@@ -6855,21 +6885,6 @@
   "as": null
  },
  {
-  "id": 564823,
-  "lg": "LL",
-  "utc": "2027-01-17T20:00:00Z",
-  "home": [
-   "RC Celta de Vigo",
-   "Celta"
-  ],
-  "away": [
-   "Valencia CF",
-   "Valencia"
-  ],
-  "hs": null,
-  "as": null
- },
- {
   "id": 558447,
   "lg": "SA",
   "utc": "2027-01-18T19:45:00Z",
@@ -6895,21 +6910,6 @@
   "away": [
    "Brighton & Hove Albion FC",
    "Brighton Hove"
-  ],
-  "hs": null,
-  "as": null
- },
- {
-  "id": 564821,
-  "lg": "LL",
-  "utc": "2027-01-18T20:00:00Z",
-  "home": [
-   "Real Racing Club de Santander",
-   "Santander"
-  ],
-  "away": [
-   "CA Osasuna",
-   "Osasuna"
   ],
   "hs": null,
   "as": null
