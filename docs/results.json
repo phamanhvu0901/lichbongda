@@ -4601,8 +4601,8 @@
    "Leeds United FC",
    "Leeds United"
   ],
-  "hs": null,
-  "as": null
+  "hs": 0,
+  "as": 5
  },
  {
   "id": 560719,
@@ -4616,8 +4616,8 @@
    "Brighton & Hove Albion FC",
    "Brighton Hove"
   ],
-  "hs": null,
-  "as": null
+  "hs": 1,
+  "as": 1
  },
  {
   "id": 560720,
