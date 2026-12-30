@@ -8203,5 +8203,515 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 560769,
+  "lg": "EPL",
+  "utc": "2027-01-30T12:30:00Z",
+  "home": [
+   "Liverpool FC",
+   "Liverpool"
+  ],
+  "away": [
+   "Everton FC",
+   "Everton"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565938,
+  "lg": "BL",
+  "utc": "2027-01-30T14:30:00Z",
+  "home": [
+   "SV 07 Elversberg",
+   "Elversberg"
+  ],
+  "away": [
+   "Borussia Mönchengladbach",
+   "M'gladbach"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565940,
+  "lg": "BL",
+  "utc": "2027-01-30T14:30:00Z",
+  "home": [
+   "1. FSV Mainz 05",
+   "Mainz"
+  ],
+  "away": [
+   "Hamburger SV",
+   "HSV"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565941,
+  "lg": "BL",
+  "utc": "2027-01-30T14:30:00Z",
+  "home": [
+   "RB Leipzig",
+   "RB Leipzig"
+  ],
+  "away": [
+   "SV Werder Bremen",
+   "Bremen"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565944,
+  "lg": "BL",
+  "utc": "2027-01-30T14:30:00Z",
+  "home": [
+   "SC Freiburg",
+   "Freiburg"
+  ],
+  "away": [
+   "SC Paderborn 07",
+   "SC Paderborn"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560764,
+  "lg": "EPL",
+  "utc": "2027-01-30T15:00:00Z",
+  "home": [
+   "Newcastle United FC",
+   "Newcastle"
+  ],
+  "away": [
+   "Brighton & Hove Albion FC",
+   "Brighton Hove"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560771,
+  "lg": "EPL",
+  "utc": "2027-01-30T15:00:00Z",
+  "home": [
+   "Aston Villa FC",
+   "Aston Villa"
+  ],
+  "away": [
+   "Ipswich Town FC",
+   "Ipswich Town"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559565,
+  "lg": "L1",
+  "utc": "2027-01-30T16:15:00Z",
+  "home": [
+   "AS Monaco FC",
+   "Monaco"
+  ],
+  "away": [
+   "Paris Saint-Germain FC",
+   "PSG"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560768,
+  "lg": "EPL",
+  "utc": "2027-01-30T17:30:00Z",
+  "home": [
+   "Chelsea FC",
+   "Chelsea"
+  ],
+  "away": [
+   "Nottingham Forest FC",
+   "Nottingham"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565946,
+  "lg": "BL",
+  "utc": "2027-01-30T17:30:00Z",
+  "home": [
+   "FC Bayern München",
+   "Bayern"
+  ],
+  "away": [
+   "FC Schalke 04",
+   "Schalke"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559558,
+  "lg": "L1",
+  "utc": "2027-01-30T19:45:00Z",
+  "home": [
+   "Paris FC",
+   "Paris FC"
+  ],
+  "away": [
+   "AJ Auxerre",
+   "Auxerre"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559561,
+  "lg": "L1",
+  "utc": "2027-01-30T19:45:00Z",
+  "home": [
+   "Le Mans FC",
+   "Le Mans"
+  ],
+  "away": [
+   "OGC Nice",
+   "Nice"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559563,
+  "lg": "L1",
+  "utc": "2027-01-30T19:45:00Z",
+  "home": [
+   "Angers SCO",
+   "Angers SCO"
+  ],
+  "away": [
+   "Le Havre AC",
+   "Le Havre"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559566,
+  "lg": "L1",
+  "utc": "2027-01-30T19:45:00Z",
+  "home": [
+   "Toulouse FC",
+   "Toulouse"
+  ],
+  "away": [
+   "Racing Club de Lens",
+   "RC Lens"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558419,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "AC Milan",
+   "Milan"
+  ],
+  "away": [
+   "Juventus FC",
+   "Juventus"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558420,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "AC Monza",
+   "Monza"
+  ],
+  "away": [
+   "AS Roma",
+   "Roma"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558421,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Torino FC",
+   "Torino"
+  ],
+  "away": [
+   "Frosinone Calcio",
+   "Frosinone"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558422,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Udinese Calcio",
+   "Udinese"
+  ],
+  "away": [
+   "Bologna FC 1909",
+   "Bologna"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558423,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "US Sassuolo Calcio",
+   "Sassuolo"
+  ],
+  "away": [
+   "Como 1907",
+   "Como 1907"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558424,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Genoa CFC",
+   "Genoa"
+  ],
+  "away": [
+   "US Lecce",
+   "Lecce"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558425,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Cagliari Calcio",
+   "Cagliari"
+  ],
+  "away": [
+   "Parma Calcio 1913",
+   "Parma"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558426,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Atalanta BC",
+   "Atalanta"
+  ],
+  "away": [
+   "ACF Fiorentina",
+   "Fiorentina"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558427,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "SS Lazio",
+   "Lazio"
+  ],
+  "away": [
+   "Venezia FC",
+   "Venezia FC"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 558428,
+  "lg": "SA",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "SSC Napoli",
+   "Napoli"
+  ],
+  "away": [
+   "FC Internazionale Milano",
+   "Inter"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564838,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Real Betis Balompié",
+   "Real Betis"
+  ],
+  "away": [
+   "Elche CF",
+   "Elche"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564839,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Rayo Vallecano de Madrid",
+   "Rayo Vallecano"
+  ],
+  "away": [
+   "Real Madrid CF",
+   "Real Madrid"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564840,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Club Atlético de Madrid",
+   "Atleti"
+  ],
+  "away": [
+   "RCD Espanyol de Barcelona",
+   "Espanyol"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564841,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "RC Celta de Vigo",
+   "Celta"
+  ],
+  "away": [
+   "Getafe CF",
+   "Getafe"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564842,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Villarreal CF",
+   "Villarreal"
+  ],
+  "away": [
+   "Real Racing Club de Santander",
+   "Santander"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564843,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Levante UD",
+   "Levante"
+  ],
+  "away": [
+   "Real Sociedad de Fútbol",
+   "Real Sociedad"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564844,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "FC Barcelona",
+   "Barça"
+  ],
+  "away": [
+   "Valencia CF",
+   "Valencia"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564845,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Sevilla FC",
+   "Sevilla FC"
+  ],
+  "away": [
+   "Athletic Club",
+   "Athletic"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564846,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "CA Osasuna",
+   "Osasuna"
+  ],
+  "away": [
+   "RC Deportivo La Coruña",
+   "Deportivo"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 564847,
+  "lg": "LL",
+  "utc": "2027-01-31T00:00:00Z",
+  "home": [
+   "Málaga CF",
+   "Málaga"
+  ],
+  "away": [
+   "Deportivo Alavés",
+   "Alavés"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
