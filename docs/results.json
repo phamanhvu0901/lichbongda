@@ -8713,5 +8713,170 @@
   ],
   "hs": null,
   "as": null
+ },
+ {
+  "id": 559560,
+  "lg": "L1",
+  "utc": "2027-01-31T14:00:00Z",
+  "home": [
+   "Stade Rennais FC 1901",
+   "Stade Rennais"
+  ],
+  "away": [
+   "FC Lorient",
+   "Lorient"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560762,
+  "lg": "EPL",
+  "utc": "2027-01-31T14:00:00Z",
+  "home": [
+   "Tottenham Hotspur FC",
+   "Tottenham"
+  ],
+  "away": [
+   "Sunderland AFC",
+   "Sunderland"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560765,
+  "lg": "EPL",
+  "utc": "2027-01-31T14:00:00Z",
+  "home": [
+   "Hull City AFC",
+   "Hull City"
+  ],
+  "away": [
+   "Crystal Palace FC",
+   "Crystal Palace"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560766,
+  "lg": "EPL",
+  "utc": "2027-01-31T14:00:00Z",
+  "home": [
+   "Coventry City FC",
+   "Coventry City"
+  ],
+  "away": [
+   "Leeds United FC",
+   "Leeds United"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560767,
+  "lg": "EPL",
+  "utc": "2027-01-31T14:00:00Z",
+  "home": [
+   "AFC Bournemouth",
+   "Bournemouth"
+  ],
+  "away": [
+   "Fulham FC",
+   "Fulham"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565943,
+  "lg": "BL",
+  "utc": "2027-01-31T14:30:00Z",
+  "home": [
+   "1. FC Union Berlin",
+   "Union Berlin"
+  ],
+  "away": [
+   "Bayer 04 Leverkusen",
+   "Leverkusen"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559562,
+  "lg": "L1",
+  "utc": "2027-01-31T16:15:00Z",
+  "home": [
+   "Olympique de Marseille",
+   "Marseille"
+  ],
+  "away": [
+   "ES Troyes AC",
+   "Troyes"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 560770,
+  "lg": "EPL",
+  "utc": "2027-01-31T16:30:00Z",
+  "home": [
+   "Manchester City FC",
+   "Man City"
+  ],
+  "away": [
+   "Arsenal FC",
+   "Arsenal"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565945,
+  "lg": "BL",
+  "utc": "2027-01-31T16:30:00Z",
+  "home": [
+   "Borussia Dortmund",
+   "Dortmund"
+  ],
+  "away": [
+   "TSG 1899 Hoffenheim",
+   "Hoffenheim"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 565942,
+  "lg": "BL",
+  "utc": "2027-01-31T18:30:00Z",
+  "home": [
+   "1. FC Köln",
+   "1. FC Köln"
+  ],
+  "away": [
+   "VfB Stuttgart",
+   "Stuttgart"
+  ],
+  "hs": null,
+  "as": null
+ },
+ {
+  "id": 559559,
+  "lg": "L1",
+  "utc": "2027-01-31T19:45:00Z",
+  "home": [
+   "Olympique Lyonnais",
+   "Olympique Lyon"
+  ],
+  "away": [
+   "Lille OSC",
+   "Lille"
+  ],
+  "hs": null,
+  "as": null
  }
 ]
